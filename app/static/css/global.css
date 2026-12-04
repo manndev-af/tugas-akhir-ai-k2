@@ -1,0 +1,46 @@
+/* Native CSS, served directly by Flask. No asset build required. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; tab-size: 4; }
+body, h1, h2, p, dl, dd, fieldset { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { appearance: button; }
+input[type=checkbox] { vertical-align: middle; }
+:root {
+  --color-primary: #648C78;
+  --color-primary-dark: #315746;
+  --color-background: #F5F4EF;
+  --color-surface: #FFFFFF;
+  --color-ink: #23352C;
+  --color-muted: #526159;
+  --color-border: #DCE5DF;
+}
+
+body { margin: 0; background: var(--color-background); color: var(--color-ink); font-family: system-ui, sans-serif; line-height: 1.65; }
+h1 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.18; margin: 1rem 0; font-weight: 650; }
+h2 { font-size: 1.25rem; font-weight: 650; margin: .75rem 0; }
+p { margin: 1rem 0; }
+a { color: var(--color-primary-dark); text-decoration: underline; text-underline-offset: .2em; }
+button, .button { display: inline-block; background: var(--color-primary-dark); color: white; border: 1px solid var(--color-primary-dark); border-radius: .6rem; padding: .7rem 1.25rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+input:not([type=checkbox]) { display: block; width: 100%; padding: .65rem; border: 1px solid #8b9e92; border-radius: .4rem; background: white; }
+input[type=checkbox] { accent-color: var(--color-primary-dark); width: 1.1rem; height: 1.1rem; }
+label { display: block; margin: 1rem 0; font-weight: 550; }
+small { font-weight: 400; color: var(--color-muted); }
+:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+.shell { max-width: 1120px; padding: 1.5rem; margin: auto; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.nav nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.brand { font-size: 1.8rem; font-weight: 750; text-decoration: none; }
+.brand span { display: block; font-size: .75rem; font-weight: 400; }
+.eyebrow { color: var(--color-primary-dark); font-size: .85rem; font-weight: 650; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.card { background: white; border: 1px solid var(--color-border); border-radius: 1rem; padding: clamp(1rem, 3vw, 2rem); margin-bottom: 1rem; }
+.secondary { background: transparent; color: var(--color-primary-dark); }
+.inline { display: inline; }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.alert { padding: 1rem; background: #fff4e5; border: 1px solid #8a5b20; color: #5c3b10; border-radius: .5rem; }
+.empty { color: var(--color-muted); }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: white; padding: 1rem; }
+.counselor-sidebar { padding-top: 0; padding-bottom: 0; }

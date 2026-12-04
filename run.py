@@ -1,0 +1,58 @@
+"""Run Flask, initialize local storage, or smoke-test an isolated temporary DB."""
+
+import argparse
+import secrets
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from app import create_app
+from app.config import ROOT
+from app.database import init_db
+
+
+def setup():
+    instance = ROOT / "instance"
+    instance.mkdir(exist_ok=True)
+    secret = instance / "secret.key"
+    if not secret.exists():
+        with secret.open("x", encoding="utf-8") as stream:
+            stream.write(secrets.token_hex(32))
+        secret.chmod(0o600)
+    with create_app().app_context():
+        init_db()
+    print("Mindly siap. Jalankan python run.py; screening memerlukan artefak model tepercaya.")
+
+
+def smoke_test():
+    with TemporaryDirectory() as directory:
+        app = create_app(
+            {
+                "TESTING": True,
+                "SECRET_KEY": "smoke-only-secret",
+                "DATABASE": str(Path(directory) / "smoke.sqlite"),
+            }
+        )
+        with app.app_context():
+            init_db()
+        client = app.test_client()
+        for route in ("/", "/screening", "/login", "/health"):
+            assert client.get(route).status_code == 200, route
+        assert client.get("/prioritas").status_code == 401
+        assert client.post("/screening", json={}).status_code == 400
+        print("Smoke PASS: startup, empat rute publik, otorisasi, penolakan tanpa CSRF.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Mindly local tools")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--setup", action="store_true")
+    mode.add_argument("--smoke-test", action="store_true")
+    args = parser.parse_args()
+    if args.setup:
+        setup()
+    elif args.smoke_test:
+        smoke_test()
+    else:
+        create_app().run(host="127.0.0.1", port=5000, debug=False)
+else:
+    app = create_app()

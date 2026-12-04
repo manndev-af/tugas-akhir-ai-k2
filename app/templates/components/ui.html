@@ -1,0 +1,16 @@
+{% macro alert(message) -%}
+<div class="alert" role="alert">{{ message }}</div>
+{%- endmacro %}
+
+{% macro empty(message) -%}
+<p class="empty">{{ message }}</p>
+{%- endmacro %}
+
+{% macro input(name, label, kind, lower, upper) -%}
+<label for="{{ name }}">{{ label }}
+  <input id="{{ name }}" name="{{ name }}" type="number" required
+    min="{{ lower }}" max="{{ upper }}" step="{{ 1 if kind == 'int' else 'any' }}"
+    aria-describedby="{{ name }}-hint">
+  <small id="{{ name }}-hint">Rentang data sintetis: {{ lower }}–{{ upper }}.</small>
+</label>
+{%- endmacro %}

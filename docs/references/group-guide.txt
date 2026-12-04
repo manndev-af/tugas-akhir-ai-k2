@@ -1,0 +1,331 @@
+PAGE 1
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+PANDUAN PROYEK KELOMPOK 2
+Artificial Intelligence | Studi Kasus: Klasifikasi Tingkat Risiko Stres Mahasiswa | PjBL 2 Minggu
+Dr. Yeka Hendriyani, S.Kom., M.Kom
+1. Identitas Proyek
+Komponen Keterangan
+Kelompok Kelompok 2 (5 mahasiswa)
+Studi kasus Klasifikasi Tingkat Risiko Stres Mahasiswa
+Jalur topik A – Prediksi/klasifikasi untuk sistem informasi (klasifikasi multi-kelas)
+Pengguna sistem Konselor Unit Layanan Konseling / Klinik Kampus
+Capaian CPMK 3, CPMK 4, dan Sub-CPMK 5 (RPS Artificial Intelligence)
+Modul acuan utama Modul 6 (studi kasus mandiri SI Kesehatan Kampus), Modul 7, 8, 9, 
+10
+Waktu Senin, 30 November – Senin, 14 Desember 2026 (presentasi akhir 14 
+Desember 2026)
+Panduan umum Instruksi Tugas Proyek Kelompok – Artificial Intelligence (ketentuan 
+luaran, penilaian, dan etika akademik berlaku untuk panduan ini)
+2. Latar Belakang dan Pertanyaan Mendasar
+Konselor kampus memiliki waktu terbatas untuk menjangkau mahasiswa yang membutuhkan dukungan. 
+Kuesioner gaya hidup sederhana (jam tidur, beban SKS, jam kerja, dukungan sosial) dapat membantu 
+memprioritaskan siapa yang ditawari sesi konseling lebih dahulu.
+Sistem ini bukan alat diagnosis. Keluarannya adalah prioritas tawaran konseling yang selalu ditinjau 
+konselor, dan mahasiswa berhak menolak.
+Pertanyaan mendasar: Bagaimana membantu konselor memprioritaskan mahasiswa berisiko stres 
+tinggi dari kuesioner sederhana tanpa melabeli, mendiagnosis, atau membocorkan data kesehatan 
+mahasiswa?
+Rumusan masalah (boleh dipertajam, tetapi harus tetap terukur):
+1. Berapa macro F1 dan recall kelas "tinggi" model dibandingkan baseline?
+2. Faktor kuesioner apa yang paling berkaitan dengan risiko stres tinggi?
+3. Apakah recall kelas "tinggi" setara antara mahasiswa laki-laki dan perempuan?
+3. Spesifikasi Data
+Kode awal membangkitkan kuesioner_stres.csv: 800 respons sintetis dengan tiga kelas (rendah 41,9%, 
+sedang 38,9%, tinggi 19,2%). Data ini bukan data klinis. Kelompok boleh menyusun kuesioner sendiri 
+(Google Form, minimal 60 responden, dengan lembar persetujuan) sebagai data tambahan, tanpa nama 
+dan NIM.
+
+PAGE 2
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+Kolom Tipe Keterangan
+id_responden teks Kode acak; bukan NIM, bukan fitur
+jenis_kelamin kategori L / P; tidak dipakai sebagai fitur, hanya untuk audit 
+fairness
+semester, beban_sks angka Semester berjalan (1–8) dan jumlah SKS yang diambil (12–
+24)
+jam_tidur, jam_layar angka Rata-rata jam tidur dan jam di depan layar per hari
+jam_kerja angka Jam kerja paruh waktu per minggu
+olahraga_per_minggu angka Jumlah hari berolahraga per minggu (0–5)
+dukungan_sosial skala 1–5 Persepsi dukungan teman/keluarga
+ipk angka IPK terakhir
+risiko_stres kategori Label: rendah / sedang / tinggi
+Ini satu-satunya proyek dengan tiga kelas. Gunakan confusion matrix 3×3, f1_macro, dan laporan per 
+kelas. Kesalahan paling mahal adalah kelas "tinggi" yang diprediksi "rendah".
+4. Spesifikasi Teknis Minimum
+Komponen Ketentuan khusus Kelompok 2
+Metrik utama Recall kelas "tinggi" (minimal 0,80) dan macro F1. Laporkan juga berapa 
+kasus "tinggi" yang diprediksi "rendah" (kesalahan paling berbahaya).
+Model Baseline + Logistic Regression + Random Forest + MLP (Modul 4) dengan 
+StandardScaler dalam Pipeline.
+Perbaikan Minimal dua: class weight, GridSearchCV dengan scoring macro F1, 
+aturan keputusan "prioritaskan tinggi jika probabilitas tinggi ≥ ambang" 
+yang dipilih dari CV.
+Analisis kesalahan Profil kasus "tinggi" yang terlewat; pasangan kelas yang paling sering 
+tertukar.
+Aplikasi Flask: POST /screening (jawaban kuesioner → kategori + tiga 
+probabilitas + pesan rujukan), halaman konselor /prioritas (daftar 
+id_responden berisiko tinggi, tanpa identitas). Log SQLite tanpa data 
+identitas.
+Etika Data kesehatan termasuk data pribadi spesifik (UU PDP). Wajib: lembar 
+persetujuan, tanpa nama/NIM, pesan bahwa hasil bukan diagnosis, 
+kontak layanan konseling, audit per jenis kelamin.
+5. Pembagian Peran (5 Anggota)
+Peran Tugas spesifik pada studi kasus ini
+Ketua / PM Merumuskan kebutuhan bersama konselor (wawancara atau simulasi), 
+Project Charter, Kanban, laporan teknis
+Data Engineer Data sintetis dan/atau kuesioner tambahan dengan persetujuan; kamus 
+data; eksplorasi per kelas; anonimisasi
+
+PAGE 3
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+Peran Tugas spesifik pada studi kasus ini
+Model Engineer Model multi-kelas, macro F1, recall kelas tinggi, tuning, aturan keputusan 
+prioritas
+App / Integration 
+Engineer
+Form kuesioner, Flask /screening dan /prioritas, log SQLite tanpa 
+identitas, pesan rujukan
+QA & Ethics Officer Lembar persetujuan, audit per jenis kelamin, kajian UU PDP data 
+kesehatan, model card, skenario uji
+Setiap anggota wajib memiliki commit di repository, kartu di papan Kanban, entri logbook harian, dan 
+bagian bicara saat presentasi. Peran dapat dirotasi atas kesepakatan kelompok, tetapi penanggung 
+jawab tiap luaran harus jelas.
+6. Timeline 30 November – 14 Desember 2026
+Proyek berlangsung 15 hari kalender, dari Senin, 30 November 2026 sampai presentasi akhir pada Senin, 
+14 Desember 2026. Pertemuan tatap muka diasumsikan pada hari Senin (30 November, 7 Desember, 14 
+Desember); CP1 dan CP3 dilakukan secara daring atau di laboratorium sesuai pengumuman dosen. Akhir 
+pekan dipakai untuk kerja mandiri yang lebih ringan.
+Gambar 1 Timeline Kelompok 2: tahap, penanggung jawab, luaran (L), dan checkpoint (CP)
+Tanggal Kegiatan PIC Luaran / 
+checkpoint
+Sen, 30 Nov Kick-off: pembagian peran; simulasi wawancara 
+konselor; tegaskan sistem hanya untuk prioritas 
+tawaran konseling
+Ketua / PM –
+Sel, 1 Des Finalisasi rumusan masalah, metrik utama, dan 
+Project Charter; unggah L1
+Ketua / PM L1 Project 
+Charter (23.59)
+
+PAGE 4
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+Tanggal Kegiatan PIC Luaran / 
+checkpoint
+Rab, 2 Des CP1 daring; arsitektur, kamus data, rancangan 
+kuesioner + lembar persetujuan; repository ai-
+kelompok-02
+Semua 
+anggota
+CP1 persetujuan 
+topik (daring)
+Kam, 3 Des Selesaikan dokumen desain dan rencana 
+eksperimen; buat papan Kanban dan mulai 
+logbook harian
+Ketua / PM L2 Desain + 
+repository; L3 
+Kanban + logbook 
+(23.59)
+Jum, 4 Des Jalankan kode awal; (opsional) sebar kuesioner 
+tambahan dengan persetujuan
+Data Engineer –
+Sab, 5 Des
+(akhir 
+pekan)
+Eksplorasi distribusi kelas; hapus identitas 
+responden (kerja mandiri akhir pekan)
+Data Engineer –
+Min, 6 Des
+(akhir 
+pekan)
+Tabel 5-fold CV (macro F1, recall kelas tinggi); 
+confusion matrix 3×3; unggah L4
+Model 
+Engineer
+L4 Progres 1 
+(23.59)
+Sen, 7 Des CP2: presentasi progres 5 menit di kelas; mulai 
+class weight dan GridSearchCV (f1_macro)
+Model 
+Engineer
+CP2 presentasi 
+progres (tatap 
+muka)
+Sel, 8 Des Aturan prioritas kelas tinggi dari CV; tabel 
+sebelum–sesudah; analisis kasus tinggi yang 
+terlewat
+Model 
+Engineer
+–
+Rab, 9 Des Flask /screening dan /prioritas; pesan "bukan 
+diagnosis"; log tanpa identitas
+App Engineer –
+Kam, 10 Des CP3: demo internal; audit per jenis kelamin; kajian 
+UU PDP data kesehatan; draft model card; unggah 
+L5
+QA & Ethics CP3 demo 
+internal; L5 
+Progres 2 (23.59)
+Jum, 11 Des Uji 6 skenario aplikasi; tulis Bab 3–5 laporan QA & Ethics –
+Sab, 12 Des
+(akhir 
+pekan)
+Selesaikan laporan teknis, slide, dan video demo; 
+rapikan README; tag v1.0; unggah L6
+Semua 
+anggota
+L6 Laporan, slide, 
+video, repo tag 
+v1.0 (23.59)
+Min, 13 Des
+(akhir 
+pekan)
+Gladi presentasi dengan stopwatch; siapkan 
+jawaban pertanyaan checkpoint (kerja mandiri)
+Semua 
+anggota
+–
+Sen, 14 Des Presentasi 10 menit + tanya jawab 5 menit; isi 
+refleksi individu dan peer assessment
+Semua 
+anggota
+Presentasi akhir 
+(tatap muka); L7 
+refleksi + peer 
+assessment 
+(23.59)
+Semua batas waktu pukul 23.59 WIB melalui LMS. PIC adalah penanggung jawab kegiatan; anggota lain 
+tetap membantu sesuai kartu di papan Kanban.
+
+PAGE 5
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+7. Kode Awal
+Kode berikut membangkitkan data kuesioner sintetis lalu membandingkan baseline dan tiga model 
+dengan metrik multi-kelas. recall_tinggi adalah scorer khusus untuk recall kelas "tinggi".
+# kode_awal_k2.py — Kelompok 2: Klasifikasi Tingkat Risiko Stres Mahasiswa
+# Data sintetis kuesioner (BUKAN data klinis). Label: rendah / sedang / tinggi.
+import numpy as np
+import pandas as pd
+ 
+# ===== Bagian 1: data sintetis kuesioner =====
+rng = np.random.default_rng(2)
+n = 800
+jk = rng.choice(['L', 'P'], n)
+semester = rng.integers(1, 9, n)
+beban_sks = rng.integers(12, 25, n)
+jam_tidur = rng.normal(6.5, 1.2, n).clip(3, 10).round(1)
+jam_kerja = rng.choice([0, 0, 0, 8, 16, 24], n)
+jam_layar = rng.normal(7, 2.5, n).clip(1, 16).round(1)
+olahraga = rng.integers(0, 6, n)                      # hari per minggu
+dukungan = rng.integers(1, 6, n)                      # skor 1–5
+ipk = rng.normal(3.2, 0.4, n).clip(1.5, 4).round(2)
+skor = (0.18 * (beban_sks - 18) - 0.8 * (jam_tidur - 6.5) + 0.05 * jam_kerja
+        + 0.12 * (jam_layar - 7) - 0.25 * (olahraga - 2) - 0.45 * (dukungan - 3)
+        - 0.8 * (ipk - 3.2) + rng.normal(0, 0.9, n))
+risiko = np.select([skor > 1.9, skor > 0.1], ['tinggi', 'sedang'], 'rendah')
+df = pd.DataFrame({'id_responden': [f'R{1000 + i}' for i in range(n)],
+                   'jenis_kelamin': jk, 'semester': semester, 'beban_sks': beban_sks,
+                   'jam_tidur': jam_tidur, 'jam_kerja': jam_kerja,
+                   'jam_layar': jam_layar,
+                   'olahraga_per_minggu': olahraga, 'dukungan_sosial': dukungan,
+                   'ipk': ipk, 'risiko_stres': risiko})
+df.to_csv('kuesioner_stres.csv', index=False)
+print(df['risiko_stres'].value_counts(normalize=True).round(3))
+ 
+# ===== Bagian 2: baseline dan perbandingan model (multi-kelas) =====
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_validate
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import make_scorer, recall_score
+ 
+FITUR = ['semester', 'beban_sks', 'jam_tidur', 'jam_kerja', 'jam_layar',
+         'olahraga_per_minggu', 'dukungan_sosial', 'ipk']
+# jenis_kelamin tidak dipakai sebagai fitur; disimpan untuk audit fairness
+X, y = df[FITUR], df['risiko_stres']
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42)
+recall_tinggi = make_scorer(recall_score, labels=['tinggi'], average='macro')
+models = {
+    'Baseline': DummyClassifier(strategy='most_frequent'),
+    'LogReg': make_pipeline(StandardScaler(),
+
+PAGE 6
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+                            LogisticRegression(class_weight='balanced',
+                                               max_iter=1000)),
+    'RandomForest': RandomForestClassifier(n_estimators=200, min_samples_leaf=3,
+                                           class_weight='balanced', random_state=42),
+    'MLP': make_pipeline(StandardScaler(), MLPClassifier(
+        hidden_layer_sizes=(16,), max_iter=2000, random_state=42)),
+}
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+for nama, m in models.items():
+    h = cross_validate(m, X_train, y_train, cv=cv,
+                       scoring={'macro_f1': 'f1_macro',
+                                'recall_tinggi': recall_tinggi})
+    print(f'{nama:13s} macro_f1={h["test_macro_f1"].mean():.3f}',
+          f'recall_tinggi={h["test_recall_tinggi"].mean():.3f}')
+Hasil acuan kode awal (scikit-learn 1.9.1; angka dapat sedikit berbeda pada versi lain). Distribusi kelas: 
+rendah 0,419; sedang 0,389; tinggi 0,192.
+Model (5-fold CV) Macro F1 Recall kelas tinggi
+Baseline 0,197 0,000
+Logistic Regression 0,709 0,789
+Random Forest 0,660 0,691
+MLP 0,694 0,675
+Titik awal terbaik adalah Logistic Regression. Target kelompok: recall kelas tinggi ≥ 0,80 dan tidak ada 
+atau sangat sedikit kasus "tinggi" yang diprediksi "rendah".
+8. Skenario Uji Aplikasi
+No Skenario Masukan Hasil yang diharapkan
+1 Profil berisiko tinggi Tidur 4 jam, 24 SKS, kerja 24 
+jam/minggu, dukungan 1
+Kategori tinggi + pesan rujukan 
+konseling
+2 Profil risiko rendah Tidur 8 jam, olahraga 4 hari, 
+dukungan 5
+Kategori rendah + pesan menjaga 
+kebiasaan baik
+3 Nilai di luar rentang jam_tidur = 30 HTTP 400, pesan validasi
+4 Field kosong dukungan_sosial tidak diisi HTTP 400, tidak ada prediksi
+5 Privasi log Kirim 5 respons Log hanya memuat id acak, 
+waktu, kategori; tanpa nama/NIM
+6 Halaman konselor Buka /prioritas Daftar urut berdasarkan 
+probabilitas tinggi; disertai 
+catatan "perlu tinjauan konselor"
+9. Etika dan Privasi Khusus Kasus
+• Hasil sistem bukan diagnosis. Setiap keluaran menampilkan pernyataan ini dan kontak layanan 
+konseling kampus.
+
+PAGE 7
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+• Data kesehatan adalah data pribadi spesifik menurut UU No. 27 Tahun 2022: kumpulkan dengan 
+persetujuan eksplisit, minimalkan kolom, jangan simpan nama atau NIM.
+• Audit recall kelas tinggi untuk laki-laki dan perempuan; jelaskan bila ada kesenjangan.
+• Pertimbangkan risiko stigma: label "tinggi" tidak boleh terlihat oleh dosen atau mahasiswa lain; 
+hanya konselor yang berwenang.
+• Mahasiswa harus dapat menolak tawaran konseling tanpa konsekuensi akademik.
+10. Target Kinerja dan Kriteria Keberhasilan
+Indikator Minimal Baik Sangat baik
+Macro F1 (data uji) ≥ 0,65 ≥ 0,70 ≥ 0,75
+Recall kelas tinggi ≥ 0,75 ≥ 0,80 ≥ 0,85
+Kasus tinggi → diprediksi rendah ≤ 3 ≤ 1 0
+Skenario uji aplikasi lulus 4 dari 6 5 dari 6 6 dari 6
+Target diukur pada data uji yang dipakai satu kali di akhir. Kelompok yang tidak mencapai target minimal 
+tetap dapat memperoleh nilai baik jika analisis penyebab dan usulan perbaikannya kuat dan jujur.
+11. Pertanyaan Checkpoint dan Presentasi
+Siapkan jawaban berbasis data untuk pertanyaan berikut. Setiap anggota dapat ditanya.
+1. Mengapa macro F1 lebih tepat daripada accuracy untuk kasus tiga kelas?
+2. Kesalahan klasifikasi mana yang paling berbahaya, dan berapa jumlahnya?
+3. Bagaimana Anda memastikan sistem tidak dipakai sebagai alat diagnosis?
+4. Pasal UU PDP mana yang relevan dan bagaimana diterapkan?
+5. Apakah model setara untuk laki-laki dan perempuan?
+12. Daftar Periksa Akhir Kelompok 2
+☐ Confusion matrix 3×3, macro F1, dan recall kelas tinggi dilaporkan.
+☐ Jumlah kasus "tinggi" yang diprediksi "rendah" dianalisis.
+☐ Pesan "bukan diagnosis" dan kontak konseling tampil di setiap hasil.
+☐ Log dan dataset tidak memuat nama/NIM; lembar persetujuan tersedia bila memakai kuesioner 
+sendiri.
+☐ Audit per jenis kelamin, kajian UU PDP, dan model card terlampir.
+☐ Laporan, slide, video demo, README, dan tag v1.0 tersedia.

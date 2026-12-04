@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Mindly Assistant{% endblock %}
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+{% endblock %}
+{% block content %}
+<section class="card assistant-status" aria-labelledby="assistant-title">
+  <h1 id="assistant-title">Mindly Assistant</h1>
+  <p>Percakapan belum diaktifkan. Fondasi LLM dan RAG tersedia untuk pengembangan setelah tinjauan manusia.</p>
+  <p>Assistant hanya untuk informasi kesejahteraan mahasiswa, bukan diagnosis atau pengganti konselor.
+    Percakapan tidak dipantau sebagai layanan darurat.</p>
+  <a href="{{ url_for('screening.form') }}">Buka screening</a>
+</section>
+{% endblock %}

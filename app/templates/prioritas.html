@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import empty %}
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/prioritas.css') }}">
+{% endblock %}
+{% block content %}
+<h1>Prioritas tawaran konseling</h1>
+<p>Setiap hasil perlu tinjauan konselor. Mahasiswa boleh menolak tanpa konsekuensi akademik.</p>
+<section class="grid" aria-label="Ringkasan screening">
+  <article class="card"><h2>Total respons</h2><p>{{ total }}</p></article>
+  {% for label in ['rendah', 'sedang', 'tinggi'] %}
+  <article class="card"><h2>{{ label|capitalize }}</h2><p>{{ counts.get(label, 0) }}</p></article>
+  {% endfor %}
+</section>
+<div class="card table-wrap">
+{% if rows %}<table><caption>Urutan probabilitas tinggi terbesar</caption>
+  <thead><tr><th scope="col">ID acak</th><th scope="col">Waktu (UTC)</th><th scope="col">Probabilitas tinggi</th></tr></thead>
+  <tbody>{% for row in rows %}<tr><td>{{ row.respondent_id }}</td><td>{{ row.created_at }}</td>
+    <td>{{ '%.1f'|format(row.high_probability * 100) }}%</td></tr>{% endfor %}</tbody>
+</table>{% else %}{{ empty('Belum ada respons pada antrean prioritas.') }}{% endif %}
+</div>
+{% endblock %}

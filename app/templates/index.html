@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Ruang untuk memahami keseharianmu</p>
+  <h1>Langkah kecil menuju<br>keseimbangan yang lebih baik.</h1>
+  <p>Mindly membantu konselor memprioritaskan tawaran dukungan berdasarkan kuesioner singkat.
+    Kamu tetap memegang pilihan atas dukungan yang ingin diterima.</p>
+  <a class="button" href="{{ url_for('screening.form') }}">Mulai screening</a>
+</section>
+<section class="grid" aria-label="Cara kerja">
+  <article class="card"><span class="eyebrow">01 Â· Persetujuan</span><h2>Pahami prosesnya</h2>
+    <p>Keikutsertaan sukarela. Jangan masukkan nama, NIM, atau identitas pribadi.</p></article>
+  <article class="card"><span class="eyebrow">02 Â· Kuesioner</span><h2>Ceritakan kebiasaanmu</h2>
+    <p>Delapan isian tentang kegiatan akademik, gaya hidup, dan dukungan sosial.</p></article>
+  <article class="card"><span class="eyebrow">03 Â· Dukungan</span><h2>Tentukan langkah berikutnya</h2>
+    <p>Hasil memerlukan tinjauan konselor. Tawaran konseling boleh ditolak tanpa konsekuensi akademik.</p></article>
+</section>
+<aside class="card"><h2>Privasi dan batas penggunaan</h2>
+  <p>Model sintetis belum tervalidasi klinis. Mindly bukan alat diagnosis.
+    Log hanya menyimpan ID acak, waktu, dan kategori. Probabilitas tinggi disimpan terpisah
+    untuk antrean konselor berwenang. Jawaban mentah tidak disimpan.</p>
+  <p>Fondasi pengembangan: screening tersedia setelah tim menyediakan model hasil eksperimen.</p></aside>
+{% endblock %}

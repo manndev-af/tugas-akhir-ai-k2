@@ -1,0 +1,464 @@
+[
+  {
+    "old": "app/templates/components/nav.html",
+    "new": "apps/web/templates/components/nav.html",
+    "sha256_before": "d15ea05b2ed30cce94f948af191370e8a9cc2297f085847942ce311a3bf2cd6b",
+    "sha256_after": "d15ea05b2ed30cce94f948af191370e8a9cc2297f085847942ce311a3bf2cd6b"
+  },
+  {
+    "old": "app/templates/components/ui.html",
+    "new": "apps/web/templates/components/ui.html",
+    "sha256_before": "cc24486a59aa5c49732451f7f75dd808878402d09fd847837654556b92b0ead5",
+    "sha256_after": "cc24486a59aa5c49732451f7f75dd808878402d09fd847837654556b92b0ead5"
+  },
+  {
+    "old": "app/templates/errors/error.html",
+    "new": "apps/web/templates/errors/error.html",
+    "sha256_before": "a1dcabfbebcb5714f4d4b0543465b2362acfe1267a4eaf03bdd461b8d073f91f",
+    "sha256_after": "a1dcabfbebcb5714f4d4b0543465b2362acfe1267a4eaf03bdd461b8d073f91f"
+  },
+  {
+    "old": "app/templates/index.html",
+    "new": "apps/web/templates/pages/index.html",
+    "sha256_before": "be8e36d65d98d0ff81203fe8538ae5b20c2ed4317c66f07fdd7101590a28992b",
+    "sha256_after": "be8e36d65d98d0ff81203fe8538ae5b20c2ed4317c66f07fdd7101590a28992b"
+  },
+  {
+    "old": "app/templates/layouts/base.html",
+    "new": "apps/web/templates/layouts/base.html",
+    "sha256_before": "b66436e3cea4d1a282c6281066c87b38ea4dca03fc8b1b6ae66d28e14cba1a3c",
+    "sha256_after": "b66436e3cea4d1a282c6281066c87b38ea4dca03fc8b1b6ae66d28e14cba1a3c"
+  },
+  {
+    "old": "app/templates/login.html",
+    "new": "apps/web/templates/pages/login.html",
+    "sha256_before": "7585429cd38c68037a946928483c8c8e5909a0063d37b70d092f2d9f7df6d588",
+    "sha256_after": "7585429cd38c68037a946928483c8c8e5909a0063d37b70d092f2d9f7df6d588"
+  },
+  {
+    "old": "app/templates/prioritas.html",
+    "new": "apps/web/templates/pages/prioritas.html",
+    "sha256_before": "62ae8b15b7633fc83b186139015feaafa0646bddaf4fa7aecba4639854962607",
+    "sha256_after": "62ae8b15b7633fc83b186139015feaafa0646bddaf4fa7aecba4639854962607"
+  },
+  {
+    "old": "app/templates/result.html",
+    "new": "apps/web/templates/pages/result.html",
+    "sha256_before": "02a55ff784658c0cee486e6feb9201061411cfee87cbde4cbc8b0ef7fda4578a",
+    "sha256_after": "02a55ff784658c0cee486e6feb9201061411cfee87cbde4cbc8b0ef7fda4578a"
+  },
+  {
+    "old": "app/templates/screening.html",
+    "new": "apps/web/templates/pages/screening.html",
+    "sha256_before": "8c77388ec0c7b26bee4fce285e1e88fb9504be46f62966dc49be1bd89711089c",
+    "sha256_after": "8c77388ec0c7b26bee4fce285e1e88fb9504be46f62966dc49be1bd89711089c"
+  },
+  {
+    "old": "app/static/assets/.gitkeep",
+    "new": "apps/web/static/assets/.gitkeep",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "app/static/css/app.css",
+    "new": "apps/web/static/css/app.css",
+    "sha256_before": "66b33df1e88cc849b1571d66e0df73f7d75cf411381575c0dbfbb28d9a47bc17",
+    "sha256_after": "66b33df1e88cc849b1571d66e0df73f7d75cf411381575c0dbfbb28d9a47bc17"
+  },
+  {
+    "old": "app/static/css/source.css",
+    "new": "apps/web/static/css/source.css",
+    "sha256_before": "62782fd89574d04f6bf6cd516013838e898b3fd7ab5ec7f90ca712a99a832648",
+    "sha256_after": "62782fd89574d04f6bf6cd516013838e898b3fd7ab5ec7f90ca712a99a832648"
+  },
+  {
+    "old": "app/static/js/screening.js",
+    "new": "apps/web/static/js/screening.js",
+    "sha256_before": "2a95e67507054b481e0061ef3d954bee9c0a1b6f79b7334822d971be07171291",
+    "sha256_after": "2a95e67507054b481e0061ef3d954bee9c0a1b6f79b7334822d971be07171291"
+  },
+  {
+    "old": "app/__init__.py",
+    "new": "apps/api/__init__.py",
+    "sha256_before": "13b187fe61c65dd698f02372506d0c8f1fa4ef20356443cabace07883e76ce9c",
+    "sha256_after": "1e8b7fc12c097910907c3ab5e85a2e40ac7f9beceade2f8d1690df9f4a584db5"
+  },
+  {
+    "old": "app/config.py",
+    "new": "apps/api/config.py",
+    "sha256_before": "0f39491929cdecfab8823a0684218be0735076523db1aef438812ea55e5b217c",
+    "sha256_after": "c11c18c2d9a8b2dfe3bf9601617f6dcbd0a9d274efaf1a8d8c856b4f94eab1b7"
+  },
+  {
+    "old": "app/database/__init__.py",
+    "new": "apps/api/database/__init__.py",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "app/database/connection.py",
+    "new": "apps/api/database/connection.py",
+    "sha256_before": "78991660012bdf2a38d245e54baa605ee49b13e2d421d5814e6369caf6857d8f",
+    "sha256_after": "02649882733ce1f741c3b568d34f0c3b9f123ec9ba694616f3e26218a00ec2d5"
+  },
+  {
+    "old": "app/database/schema.sql",
+    "new": "apps/api/database/schema.sql",
+    "sha256_before": "5603aa5f9ce2976e2c08a90e4acc5dd7e7a0a267471bbb53794c85aeee75818d",
+    "sha256_after": "5603aa5f9ce2976e2c08a90e4acc5dd7e7a0a267471bbb53794c85aeee75818d"
+  },
+  {
+    "old": "app/extensions.py",
+    "new": "apps/api/extensions.py",
+    "sha256_before": "ef35d3ec969e299a1c8221b5636bcf44590189175b0ad0c83e88d38ded35b2a0",
+    "sha256_after": "733b09c83496c7c3479821f41bcf3ca794085bb7277aaab7bf4a7894b52960d0"
+  },
+  {
+    "old": "app/repositories/__init__.py",
+    "new": "apps/api/repositories/__init__.py",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "note": "Obsolete empty package marker removed after flattening."
+  },
+  {
+    "old": "app/repositories/screening_repository.py",
+    "new": "apps/api/database/screening.py",
+    "sha256_before": "98556b450b8ada4cf22c609a470bff265bba784f90451f2a8ff69ba07cd76af9",
+    "sha256_after": "7c47ee26f5df47b788d56df71f95f096f53f5ccd29523d25835dc3beb0da017b"
+  },
+  {
+    "old": "app/routes/__init__.py",
+    "new": "apps/api/routes/__init__.py",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "app/routes/auth.py",
+    "new": "apps/api/routes/auth.py",
+    "sha256_before": "1ab8070ef40fd90c966993bfa7cb2bbc88a11b861ef9cc9e13b5cc0a1ff7fde6",
+    "sha256_after": "2c297108166ca5b49daa1da9244fba7e95de2e81a33adaa51c18f5ca89b1a8a9"
+  },
+  {
+    "old": "app/routes/counselor.py",
+    "new": "apps/api/routes/counselor.py",
+    "sha256_before": "2a36f5c93602aaa6a0069fcc8fd307e41d8ea166b211bf336867dc2c102134a0",
+    "sha256_after": "f636054abe06f486e27a67bff5ab17c1882ed00d8a05518e69ba087891c4701a"
+  },
+  {
+    "old": "app/routes/public.py",
+    "new": "apps/api/routes/public.py",
+    "sha256_before": "21fb472d5a70fef5844ece6ffa4efd05ea25a4e750bda5b2c5ab26469d1d98e5",
+    "sha256_after": "83b52260700977b88cee3d6455ee8cad5a4d7b77f593b6095a366d0092fcf389"
+  },
+  {
+    "old": "app/routes/screening.py",
+    "new": "apps/api/routes/screening.py",
+    "sha256_before": "c9f3368975954996817eef4e13b81fa68802fdb5b4638cd78ca675213b43d3e6",
+    "sha256_after": "6f9be7b710e7b48bb72ea5011a8febcb6e5eded834316eca73d6ef9dba6813a6"
+  },
+  {
+    "old": "app/schemas/__init__.py",
+    "new": "apps/api/schemas/__init__.py",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "note": "Obsolete empty package marker removed after flattening."
+  },
+  {
+    "old": "app/schemas/screening.py",
+    "new": "shared/schemas.py",
+    "sha256_before": "02b240014dc213fdf71344bfd31f7615933df4224cd83499dbf087d5dae959bd",
+    "sha256_after": "a75d9b43eaf554eb751167248e1d611a9821c483570ad221864f42eccbb13ad4"
+  },
+  {
+    "old": "app/services/__init__.py",
+    "new": "apps/api/services/__init__.py",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "app/services/counselor_service.py",
+    "new": "apps/api/services/counselor_service.py",
+    "sha256_before": "0ec6bd76cbc6e5af10dd3d0f08d34a19bf450a98c32919cee9d621892d9f79d5",
+    "sha256_after": "c7947ad3d27ce086f303184c79022501c27cead888b9610c7c624ee63e1344c7"
+  },
+  {
+    "old": "app/services/prediction_service.py",
+    "new": "ai/machine_learning/predict.py",
+    "sha256_before": "875e1d65d9638393cbbc77fa7b69e8d486d47994857c82dfc6d6d068a6f167e3",
+    "sha256_after": "9603bd5ef4c9deb7e421b0d47b1a5012af1fe28dc03ba4afab3e3acfc009f7ca"
+  },
+  {
+    "old": "app/services/screening_service.py",
+    "new": "apps/api/services/screening_service.py",
+    "sha256_before": "278e0bc6bbda8b62c6ea6d0b257e5cbf005a139d591959667cdb0be250d3092a",
+    "sha256_after": "5f2893af8d81b273f50422c2ec786d6c06970be723603d84e2c65b02b0a09642"
+  },
+  {
+    "old": "src/data/__init__.py",
+    "new": "data/scripts/__init__.py",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "src/data/eda.py",
+    "new": "data/scripts/eda.py",
+    "sha256_before": "74b8b3ab1ea443d34d942c60fff180bea118c7dcf93efce4a258181ca88bdb89",
+    "sha256_after": "c47236d05397d9ddc14091b91b6de087e57ebfd73d638fce9fcae84f00685c78"
+  },
+  {
+    "old": "src/data/generate.py",
+    "new": "data/scripts/generate.py",
+    "sha256_before": "c88d58b66ebe7f0f0f561b70a298f0c639dfd2e967f47aecf539566f42667539",
+    "sha256_after": "cf0552215af549bc75ac7d13e7f4855adb0aea8062751b40cd97987d5943ffa9"
+  },
+  {
+    "old": "src/data/preprocess.py",
+    "new": "data/scripts/preprocess.py",
+    "sha256_before": "b85ad105365b09ffdfcec714a8f9de3140d2f4f0a27b1a40c9e304cacedec60d",
+    "sha256_after": "d60e8bb0625c3b96e0a20b07079454804f19f7d7101965de86483dd3c57f2946"
+  },
+  {
+    "old": "src/data/validate.py",
+    "new": "data/scripts/validate.py",
+    "sha256_before": "9ea26bcb8acce831a459afe3f8c0a6ecdbe588cc6dcde74c8f9c6460e7faecb3",
+    "sha256_after": "bb53f8812b4332e20378b6ad2fe6bf5350e85d84d90fc04fc6bfae1f6eb26329"
+  },
+  {
+    "old": "src/models/train.py",
+    "new": "ai/machine_learning/train.py",
+    "sha256_before": "240b92adf6fd99ec1370b58446f21df546c5104428c7438d2df02fa3915793c3",
+    "sha256_after": "69150655aadc93a3a80c24bb0ad35819ac41b9a17e4a3ebd607fa5cd86fa89bf"
+  },
+  {
+    "old": "src/models/compare.py",
+    "new": "ai/machine_learning/compare.py",
+    "sha256_before": "4e127da458b350f5dbe363d037e2b54e55112b69f52493fb967a13a31c81a43e",
+    "sha256_after": "32156d1103a5567b6f61d2bce7f7b9a4437a8eece7c27aee9db853a8db1875e4"
+  },
+  {
+    "old": "src/models/tune.py",
+    "new": "ai/machine_learning/improve.py",
+    "sha256_before": "29dae1e57fee12b84f798c7817a607c7125ed15c14daca06386eef0415f1040a",
+    "sha256_after": "e6cc331ba8db5dd79e0578f99ee9d918b31eb2f1e64a45c85bbe4494b0c42e47"
+  },
+  {
+    "old": "src/models/threshold.py",
+    "new": "ai/machine_learning/threshold.py",
+    "sha256_before": "d670b7d18ec39d5de2f89ecde8403a15861849b6d0cb3ca62d2dd2e9e2423df9",
+    "sha256_after": "6d71fd3af992177c24a0b4c2a359092f1a7bf1b7fe4e099f620cf32ec9d1d55d"
+  },
+  {
+    "old": "src/models/export.py",
+    "new": "ai/machine_learning/models/export.py",
+    "sha256_before": "d0dbc8ca7124805016fd25fc844339e55c1d98dc4a244c3bb069d7f9bb586099",
+    "sha256_after": "d63115ec3ec27d4bf27a72a9cca456268a3dd1b0846953eaad4c06f00f9dd192"
+  },
+  {
+    "old": "src/evaluation/metrics.py",
+    "new": "ai/machine_learning/evaluate.py",
+    "sha256_before": "7605cdcc229d79474eaf5ea3c54f9e4e5c0b40a3e0727100643af9c9337341cf",
+    "sha256_after": "e9783c41950a2a62acb8c796a09568a4c78f3bf4e00265e362cba39f5c150687"
+  },
+  {
+    "old": "src/evaluation/error_analysis.py",
+    "new": "ai/machine_learning/error_analysis.py",
+    "sha256_before": "5cee7c070f77afe07116aa11bcd8111abc3b610b881873502a2926f6741f6a7d",
+    "sha256_after": "491fa9904eed1781697f11f86d8fa1e26acb5a8b8a9387622333ccaaaf9780de"
+  },
+  {
+    "old": "src/evaluation/fairness.py",
+    "new": "ai/machine_learning/fairness.py",
+    "sha256_before": "89c96d137753814258b682437a02c55fbe786359d84ffbe8da7b0c3d1f5c8c1a",
+    "sha256_after": "49770ba1b0fe82093939b28ffc9bf8ff87efe9173f3705da111bd41fd1d89125"
+  },
+  {
+    "old": "models/.gitkeep",
+    "new": "ai/machine_learning/artifacts/.gitkeep",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "data/raw/.gitkeep",
+    "new": "data/datasets/raw/.gitkeep",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "data/processed/.gitkeep",
+    "new": "data/datasets/processed/.gitkeep",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "docs/reference/general-instructions.txt",
+    "new": "docs/references/general-instructions.txt",
+    "sha256_before": "b35a23795672cfb6621bb8fb8901c1f5572e676e4058fb45ae69fcd79ced0958",
+    "sha256_after": "b35a23795672cfb6621bb8fb8901c1f5572e676e4058fb45ae69fcd79ced0958"
+  },
+  {
+    "old": "docs/reference/group-guide.txt",
+    "new": "docs/references/group-guide.txt",
+    "sha256_before": "69422b1627a4b02659c759c2413b24da5646ee99c12884f5f1b80ebf5733e6d1",
+    "sha256_after": "69422b1627a4b02659c759c2413b24da5646ee99c12884f5f1b80ebf5733e6d1"
+  },
+  {
+    "old": "docs/reference/README.md",
+    "new": "docs/references/README.md",
+    "sha256_before": "40656a7810d09a38a3e3d00cc93bc86b9ec7665eccca17b9ba912a84ea121494",
+    "sha256_after": "55e350e16772ba934e9711f445a400983d0f050040e5dae51ce908200db5509e"
+  },
+  {
+    "old": "docs/data-dictionary.md",
+    "new": "data/data_dictionary.md",
+    "sha256_before": "1e55ab2a5c7fb90842b348dbd2544f0477be7164ec7903fe742a25ff1182a0d3",
+    "sha256_after": "d6398a1c986deb142b95181b727e405cc866fcb9bbd3bca8881f5599965ebdb0"
+  },
+  {
+    "old": "docs/decisions.md",
+    "new": "docs/technical/decisions.md",
+    "sha256_before": "75dd931eb08c75865979ca379ec2d8ec915ff9eb52b2c216f6c352ec5802692a",
+    "sha256_after": "4fcc177e73d9ae54b0f236824a8d7e22ae34c30ac09d888686805a416f2b98aa"
+  },
+  {
+    "old": "docs/architecture.md",
+    "new": "docs/technical/architecture.md",
+    "sha256_before": "88da5542c809fcb1a34f039124478fad3ccd4f394373dcc33f9af7406f2f0ee3",
+    "sha256_after": "29d9dc24f6e684bfabbda2f330eb001bc5c3c78aa7336e6bd3bdca1013964548"
+  },
+  {
+    "old": "docs/api-contract.md",
+    "new": "docs/technical/api-contract.md",
+    "sha256_before": "6470b75520348d5919b1e62c98668c74468e1ede4b09f0dbbf608bf7fd48f890",
+    "sha256_after": "f5fe9108149504de9b726ae3905110f828c3b6123eec9788b7b8ae95ce6173f7"
+  },
+  {
+    "old": "docs/model-contract.md",
+    "new": "docs/technical/model-contract.md",
+    "sha256_before": "67e9b9a357b1cf0e569c8df147b5b9b04a0977000a3f0c902c775d8b8c364e59",
+    "sha256_after": "fd7bda6a994db15972cd4c7d020e5674503006cea0cc2ec6125562b35cb3e5e4"
+  },
+  {
+    "old": "docs/experiment-plan.md",
+    "new": "docs/technical/experiment-plan.md",
+    "sha256_before": "3ab2751a154dd944e80900c74dcd991e15a18830e625d08588c1710920d0c06c",
+    "sha256_after": "bdb5fd8362f2b6d3a479c840cdaf074e1e76710853801ffa34fae4e21ead75c6"
+  },
+  {
+    "old": "docs/testing-plan.md",
+    "new": "docs/technical/testing-plan.md",
+    "sha256_before": "4f743635837cca0493eec93e98590a7844cbc3e75418da19ceab1eaec2e2c656",
+    "sha256_after": "a6cb06a48e85c729c120f1d8593e266a9bf320fb73b23e412ddc68625d08aff0"
+  },
+  {
+    "old": "docs/requirements-traceability.md",
+    "new": "docs/academic/requirements-traceability.md",
+    "sha256_before": "a2fd590d72f2cf9c70d1264be302750f86b0fd4be8b5eebea98854d6552909b5",
+    "sha256_after": "f118e748a69586eae03fa142805d5837b194e7d747629c50543b43612bc69377"
+  },
+  {
+    "old": "docs/consent.md",
+    "new": "docs/academic/consent.md",
+    "sha256_before": "ab78d04c164b2deca10d1495e9755572afc1de79463a88b157edd318bc550cba",
+    "sha256_after": "bc11a3a5bbc7807da715d407220bf123cffbcb7e48f6d188a1f31c96b90e935f"
+  },
+  {
+    "old": "docs/ethics.md",
+    "new": "docs/academic/ethics.md",
+    "sha256_before": "ef9d2769354b6ff841b347513997a4883bca5a8ac10b64e456e1124d5200708a",
+    "sha256_after": "7c15561bd8c4be6c77ca9cf02eb0529fa1ac5c311aa9319de382d43a817c603c"
+  },
+  {
+    "old": "docs/progress-report-1.md",
+    "new": "docs/academic/progress-report-1.md",
+    "sha256_before": "fd7208b44a21d1d439b8e3e606f37f7ccae018716e9beea4d25830376ef6cdbf",
+    "sha256_after": "6183f26969e2fa87451abc971c0f101a60fc055975cfe7bc67b12a23ef9d8681"
+  },
+  {
+    "old": "docs/progress-report-2.md",
+    "new": "docs/academic/progress-report-2.md",
+    "sha256_before": "4694dd093ccbf6f7ccc491449b178103c1994219e4c8a4012457353eed0c8e05",
+    "sha256_after": "7f649c3ae0a2d7d74564d1c5c1c5f51e564351002ff742541ee27025e4dc0564"
+  },
+  {
+    "old": "docs/final-report-outline.md",
+    "new": "docs/academic/final-report-outline.md",
+    "sha256_before": "bc41ada216c08f1e23d4998265f611f55be87639bccb8b5227885e8e2d352a9f",
+    "sha256_after": "bbefcc48450067721d1d241bb2adca8b37af9a3759d7e5af3e63aee9c96d0c0d"
+  },
+  {
+    "old": "docs/deliverables.md",
+    "new": "docs/academic/deliverables.md",
+    "sha256_before": "d57920137e292118c062332d3d155e57bbfe1e4231df0ad16d568e653fb4f833",
+    "sha256_after": "3534a5da22b7effd872581cef6ae47006e2934fc8f1820f8ad22dcff6567d64c"
+  },
+  {
+    "old": "docs/ai-usage.md",
+    "new": "docs/academic/ai-usage.md",
+    "sha256_before": "c54563fb9ee728dbe916253bc6e757db9dfbc63f0c42df0bd90a03e53a9c889e",
+    "sha256_after": "d3fd47cb2bcd3bad9429b31c92b90a8b2c7c3c69222b89bc0ed8e2a047ddb847"
+  },
+  {
+    "old": "docs/contributions.md",
+    "new": "docs/project/contributions.md",
+    "sha256_before": "99ba88a33d9dd02bce643f2d444bc1c40b79e77c1f9819434b6b4c809dee8352",
+    "sha256_after": "7df054f94fe0b672b0926d127399fad432393ca0662f4207d98212c8e60375b3"
+  },
+  {
+    "old": "docs/logbook.md",
+    "new": "docs/project/logbook.md",
+    "sha256_before": "ee876456ce8099d1cea38ea2876e1b57a357abc0de161a5bd27763518e80a808",
+    "sha256_after": "30a2f6b56329f7760bd5a3b9700fd58f7ba500eed95db212a40f066655eee81f"
+  },
+  {
+    "old": "docs/task-backlog.md",
+    "new": "docs/project/task-backlog.md",
+    "sha256_before": "7e31aa113fdbf439aafe42b7b1458ac6086228198961a86817e21cce016bff35",
+    "sha256_after": "0349367f98aec4e5f90c7959adb9b18203291fabd11ad9197ff3debb461d24cd"
+  },
+  {
+    "old": "docs/project-charter.md",
+    "new": "docs/project/project-charter.md",
+    "sha256_before": "2dd470b9e97b6918d22d0fe711b6538bf5dd3a4dc7a22917a2d9c4ae50f17c57",
+    "sha256_after": "b1b5dacaa082921c029787cc1ceb83a97a7386e9776b323146d1eeca9399528a"
+  },
+  {
+    "old": "docs/risk-register.md",
+    "new": "docs/project/risk-register.md",
+    "sha256_before": "3cfdfa412c164db6ac51e9a88ae8c66e9c291a4a7fd8f525773c4b20bb6707dd",
+    "sha256_after": "82420999f42ba7c447db4b597d1cae1a04948c856913e03d319877c4f1c92abb"
+  },
+  {
+    "old": "docs/implementation-report.md",
+    "new": "docs/project/implementation-report.md",
+    "sha256_before": "bbaa7656c0d7ac44da2302470d754cc5268749c1ef6ce2dd1dde0aa9e804de47",
+    "sha256_after": "618fb6fc8aadf4a8c0628b3797b0dae8c3cf5150a1cb2ffdd87e9a89a1aa223a"
+  },
+  {
+    "old": "reports/model_card.md",
+    "new": "reports/model/model_card.md",
+    "sha256_before": "c55e02d511d1c48f8bfe26dbfa88e0d794e8987e2e94157444c4376f6ebca1f0",
+    "sha256_after": "c55e02d511d1c48f8bfe26dbfa88e0d794e8987e2e94157444c4376f6ebca1f0"
+  },
+  {
+    "old": "reports/experiments/.gitkeep",
+    "new": "reports/model/experiments/.gitkeep",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "reports/figures/.gitkeep",
+    "new": "reports/model/figures/.gitkeep",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "old": "src/contracts/feature_schema.py",
+    "new": "shared/features.py",
+    "split_into": [
+      "shared/features.py",
+      "shared/labels.py",
+      "shared/schemas.py"
+    ],
+    "sha256_before": null,
+    "note": "Second-stage split; first-stage hash snapshot did not include original contract file.",
+    "sha256_after": "2d0d640d70611672f66be0651393d784443cb996785888db83f579d1ee5b3c14"
+  }
+]

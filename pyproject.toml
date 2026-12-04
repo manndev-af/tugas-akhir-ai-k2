@@ -1,0 +1,16 @@
+[project]
+name = "mindly"
+version = "0.1.0"
+description = "Fondasi proyek AI Kelompok 2, Universitas Negeri Padang"
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

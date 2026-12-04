@@ -1,0 +1,5 @@
+{% if session.get('role') == 'counselor' %}
+<aside class="shell counselor-sidebar" aria-label="Menu konselor">
+  <a href="{{ url_for('counselor.priority') }}">Prioritas tawaran konseling</a>
+</aside>
+{% endif %}

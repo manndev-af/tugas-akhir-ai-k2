@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import alert %}
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+{% block content %}
+<h1>Ruang konselor</h1><p>Akses terbatas bagi konselor berwenang.</p>
+<form method="post" class="card narrow">
+  {% if error %}{{ alert(error) }}{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username<input id="username" name="username" autocomplete="username" required></label>
+  <label for="password">Password<input id="password" type="password" name="password" autocomplete="current-password" required></label>
+  <button type="submit">Masuk</button>
+</form>
+{% endblock %}

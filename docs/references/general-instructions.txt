@@ -1,0 +1,590 @@
+PAGE 1
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+TUGAS PROYEK KELOMPOK – ARTIFICIAL INTELLIGENCE
+Implementasi dan Evaluasi Model AI untuk Studi Kasus Nyata | Project Based Learning | 2 Minggu
+Dr. Yeka Hendriyani, S.Kom., M.Kom
+1. Identitas Tugas
+Komponen Keterangan
+Mata kuliah Artificial Intelligence (INF.62.0016), Semester III, 3 sks (T=2, P=1)
+Bentuk tugas Proyek kelompok berbasis Project Based Learning (PjBL); 25 
+mahasiswa dibagi menjadi 5 kelompok @ 5 mahasiswa
+Judul tugas Implementasi dan Evaluasi Model AI untuk Studi Kasus Nyata
+Capaian CPMK 3 (merancang dan mengembangkan aplikasi AI), CPMK 4 
+(mengevaluasi kinerja model AI), Sub-CPMK 5 (etika, privasi, dan 
+komunikasi ilmiah)
+Waktu pengerjaan Senin, 30 November – Senin, 14 Desember 2026 (15 hari 
+kalender); presentasi akhir Senin, 14 Desember 2026
+Bobot Komponen Proyek (PjBL) = 50% dari Nilai Akhir (RPS)
+Luaran akhir Repository GitHub (source code + dokumentasi), laporan teknis 
+PDF format ilmiah, slide presentasi, demo aplikasi, video demo 
+cadangan
+Pengumpulan LMS UNP; repository GitHub kelompok dengan dosen sebagai 
+collaborator
+Deskripsi. Setiap kelompok memilih satu masalah nyata di lingkungan kampus atau masyarakat, lalu 
+merancang, membangun, mengevaluasi, dan memperbaiki sebuah sistem berbasis AI untuk 
+menyelesaikannya. Sistem harus dapat digunakan melalui aplikasi sederhana, dievaluasi dengan metrik 
+yang tepat, dianalisis dari sisi etika dan privasi, serta dikomunikasikan dalam laporan teknis dan 
+presentasi. Tugas ini menggabungkan seluruh materi praktikum Modul 1–10.
+2. Pertanyaan Mendasar Proyek
+Seluruh pekerjaan kelompok diarahkan untuk menjawab pertanyaan berikut:
+"Bagaimana kami merancang, membangun, dan mengevaluasi sistem AI yang benar-benar membantu 
+pengguna nyata, terbukti lebih baik daripada cara sederhana, serta adil, aman, dan dapat 
+dipertanggungjawabkan?"
+Turunkan pertanyaan tersebut menjadi 2–3 rumusan masalah yang spesifik untuk topik kelompok 
+(contoh: "Seberapa tinggi recall model dalam mendeteksi mahasiswa berisiko DO dibandingkan 
+baseline?").
+
+PAGE 2
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+3. Keterkaitan dengan RPS dan Materi Sebelumnya
+Komponen proyek Materi/modul acuan Capaian
+Pengolahan data dan logika program Modul 1 (Dasar Python) CPMK 2
+Perumusan masalah AI (state, aksi, 
+pencarian bila relevan)
+Modul 2 (Ruang Keadaan & 
+Pencarian)
+CPMK 2
+Siklus perancangan aplikasi AI, chatbot 
+rule-based/TF-IDF
+Modul 3 dan 5 (Chatbot) CPMK 3
+Model jaringan syaraf tiruan (MLP) Modul 4 (Perceptron & MLP) CPMK 2, 3
+Integrasi model: Flask API, SQLite log, 
+antarmuka
+Modul 6 (Integrasi AI dalam SI) CPMK 3
+Confusion matrix, precision, recall, F1, CV, 
+baseline
+Modul 7 (Evaluasi Kinerja Model) CPMK 4
+Diagnosis, tuning, class weight, threshold, 
+analisis kesalahan
+Modul 8 (Evaluasi & Perbaikan) CPMK 4
+Audit bias, pseudonimisasi, UU PDP, model 
+card
+Modul 9 (Etika & Privasi) Sub-CPMK 5
+Repository, laporan teknis, presentasi, 
+demo
+Modul 10 (Komunikasi Ilmiah) Sub-CPMK 5
+4. Pilihan Topik dan Persyaratan Minimum
+Setiap kelompok mengerjakan satu studi kasus yang berbeda. Rincian data, kode awal, rencana harian, 
+skenario uji, dan target kinerja ada pada Panduan Proyek Kelompok 1–5.
+Kelompok Studi kasus Jalur
+1 Prediksi Keterlambatan Pengembalian Buku Perpustakaan A (klasifikasi biner)
+2 Klasifikasi Tingkat Risiko Stres Mahasiswa A (klasifikasi multi-kelas)
+3 Chatbot Layanan Akademik Program Studi B (chatbot)
+4 Klasifikasi Citra Digit Tulisan Tangan untuk Digitalisasi 
+Formulir
+C (klasifikasi citra)
+5 Sistem Rekomendasi Buku Perpustakaan Informatika D (rekomendasi)
+Persyaratan minimum setiap jalur:
+Jalur Contoh topik Data minimum Metode minimum Metrik utama
+A. 
+Prediksi/klasifik
+asi untuk sistem 
+informasi
+Risiko DO, 
+keterlambatan 
+buku, risiko stres, 
+lolos seleksi
+≥ 300 baris, ≥ 4 
+fitur, label jelas
+Baseline + Logistic 
+Regression + MLP 
+atau Random Forest
+Precision, recall, 
+F1 kelas positif, 
+ROC-AUC
+B. Chatbot 
+layanan
+FAQ prodi, 
+layanan 
+perpustakaan, 
+informasi UKT
+≥ 8 intent, ≥ 5 
+contoh/intent, ≥ 
+40 kalimat uji 
+(termasuk di luar 
+cakupan)
+Rule-based vs TF-IDF 
++ cosine similarity + 
+fallback
+Precision, recall, 
+F1 per intent; 
+macro F1
+
+PAGE 3
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+Jalur Contoh topik Data minimum Metode minimum Metrik utama
+C. Klasifikasi 
+citra
+Digit tulisan 
+tangan, jenis 
+sampah, penyakit 
+daun
+≥ 3 kelas, ≥ 100 
+citra/kelas (atau 
+load_digits)
+Baseline + MLP + 1 
+model pembanding
+Confusion matrix 
+multi-kelas, 
+macro F1
+D. Sistem 
+rekomendasi
+Mata kuliah 
+pilihan, buku, 
+materi belajar
+≥ 100 item dengan 
+deskripsi; ≥ 10 
+skenario uji 
+berlabel
+Rekomendasi 
+populer (baseline) vs 
+TF-IDF + cosine 
+similarity
+Precision@5, 
+recall@5
+Precision@5 = jumlah item relevan di antara 5 rekomendasi teratas dibagi 5; recall@5 = jumlah item 
+relevan yang muncul di 5 teratas dibagi seluruh item relevan untuk skenario tersebut.
+4.1 Persyaratan wajib untuk semua jalur
+1. Masalah nyata dengan pengguna yang jelas; rumusan masalah dapat diukur.
+2. Dataset terdokumentasi (sumber, jumlah, fitur, label, proporsi kelas) dalam data/README.md.
+3. Pembagian data latih/uji stratified dengan random_state tetap; tidak ada kebocoran data (scaling di 
+dalam Pipeline).
+4. Minimal satu baseline dan dua pendekatan/model yang dibandingkan dengan 5-fold stratified cross-
+validation.
+5. Confusion matrix dan metrik yang sesuai biaya kesalahan (FP vs FN), dengan alasan pemilihan metrik 
+utama.
+6. Minimal dua strategi perbaikan (mis. tuning, class weight, threshold, perbaikan data) dan tabel 
+sebelum–sesudah.
+7. Analisis kesalahan: karakteristik contoh yang salah prediksi dan dugaan penyebabnya.
+8. Aplikasi yang dapat didemokan: Flask API + antarmuka web + log permintaan di SQLite (jalur A, C, D) 
+atau antarmuka chatbot + log percakapan (jalur B).
+9. Analisis etika dan privasi: pseudonimisasi/minimisasi data, audit per kelompok jika ada atribut 
+sensitif, dan model card.
+10. Repository yang dapat dijalankan dari README, laporan teknis, slide, dan video demo cadangan.
+4.2 Sumber data yang diperbolehkan
+Dataset bawaan scikit-learn (load_digits, load_breast_cancer, load_wine), repositori terbuka (Kaggle, 
+UCI Machine Learning Repository, Satu Data Indonesia), data sintetis yang dibangkitkan sendiri (seperti 
+Modul 8), atau data kuesioner yang dikumpulkan sendiri dengan persetujuan responden. Data pribadi 
+asli (NIM, nama, nilai, data kesehatan) hanya boleh dipakai dengan izin tertulis pemilik data dan wajib 
+dipseudonimkan; jangan pernah mengunggahnya ke GitHub.
+5. Pembagian Peran Kelompok
+Peran Tanggung jawab utama Luaran yang dipegang
+Ketua / Project 
+Manager
+Mengatur jadwal dan papan Kanban, memimpin 
+rapat harian singkat, menjadi penghubung 
+dengan dosen, menyusun laporan akhir
+Project Charter, logbook, 
+laporan teknis
+
+PAGE 4
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+Peran Tanggung jawab utama Luaran yang dipegang
+Data Engineer Mengumpulkan, membersihkan, dan 
+mendokumentasikan data; pseudonimisasi; 
+eksplorasi data
+data/README.md, skrip 
+persiapan data, kajian 
+privasi
+Model Engineer Baseline, pelatihan dan perbandingan model, 
+evaluasi, perbaikan, analisis kesalahan
+Skrip eksperimen, tabel 
+hasil, gambar evaluasi
+App / Integration 
+Engineer
+Flask API, antarmuka, log SQLite, demo aplikasi Folder app/, video demo
+QA & Ethics Officer Skenario dan pelaksanaan uji end-to-end, audit 
+fairness, pelindungan data, model card, 
+konsistensi angka laporan–slide–repository
+Dokumen uji, model 
+card, bab etika
+Peran adalah penanggung jawab, bukan batas kerja: setiap anggota wajib menulis kode (terlihat dari 
+riwayat commit), ikut menulis laporan, dan berbicara saat presentasi. Model card dan bab etika 
+dikerjakan bersama.
+6. Tahapan Pengerjaan (Sintaks PjBL)
+Proyek dibagi menjadi enam tahap mengikuti sintaks PjBL. Setiap tahap memiliki luaran (L1–L7) yang 
+dikumpulkan di LMS dan diperiksa pada checkpoint.
+Tahap PjBL Tanggal Kegiatan utama Luaran Checkpoint
+1. Penentuan 
+pertanyaan 
+mendasar
+30 Nov – 1 
+Des
+Memilih masalah, 
+pengguna, dan data; 
+menyusun rumusan 
+masalah
+L1 Project 
+Charter
+CP1: persetujuan 
+topik (Rab, 2 Des, 
+daring)
+2. Desain 
+perencanaan 
+proyek
+2–3 Des Arsitektur, kamus data, 
+rencana eksperimen, 
+risiko, repository
+L2 Dokumen 
+desain + 
+repository
+–
+3. Penyusunan 
+jadwal
+3 Des Papan Kanban, jadwal 
+harian, logbook
+L3 Kanban + 
+logbook
+–
+4a. Pelaksanaan 
+Sprint 1
+4–6 Des Data siap, baseline, dua 
+model, tabel CV
+L4 Laporan 
+progres 1
+CP2: presentasi 
+progres 5 menit 
+(Sen, 7 Des, tatap 
+muka)
+4b. Pelaksanaan 
+Sprint 2
+7–10 Des Perbaikan model, analisis 
+kesalahan, aplikasi, etika 
+& privasi
+L5 Laporan 
+progres 2 + 
+demo internal
+CP3: demo 
+internal (Kam, 10 
+Des)
+5. Menguji hasil 11–12 Des Uji end-to-end, laporan 
+teknis, slide, video demo, 
+rilis v1.0
+L6 Paket luaran 
+akhir
+Batas akhir Sab, 12 
+Des, 23.59 WIB
+6. Evaluasi 
+pengalaman
+13–14 Des Gladi, presentasi dan 
+demo, refleksi individu, 
+penilaian sejawat
+L7 Refleksi + 
+peer assessment
+Presentasi Sen, 14 
+Des (tatap muka)
+
+PAGE 5
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+7. Rincian Setiap Tahap
+Tahap 1 – Penentuan pertanyaan mendasar (30 November – 1 Desember)
+1. Setiap anggota mengusulkan satu ide masalah. Tuliskan siapa penggunanya, keputusan apa yang 
+dibantu AI, dan data apa yang tersedia.
+2. Nilai setiap ide dengan skala 1–5 pada empat kriteria: manfaat bagi pengguna, ketersediaan data, 
+kelayakan selesai dalam 2 minggu, dan risiko etika (5 = risiko paling rendah). Pilih ide dengan skor 
+total tertinggi.
+3. Tentukan jalur topik (A–D), kelas positif atau keluaran sistem, serta metrik utama berdasarkan biaya 
+kesalahan.
+4. Isi Project Charter (L1) dan unggah ke LMS sebelum Checkpoint 1.
+Isian Project Charter (L1, maks. 2 
+halaman)
+Contoh singkat
+Judul dan jalur topik Sistem Peringatan Dini Risiko DO (Jalur A)
+Pengguna dan masalah Dosen PA kesulitan menemukan mahasiswa berisiko DO 
+sejak dini
+Rumusan masalah (2–3) Berapa recall model dibandingkan baseline? Apakah 
+model adil bagi mahasiswa 3T?
+Data: sumber, jumlah, fitur, label Data sintetis 1.000 baris; 5 fitur akademik; label 
+drop_out
+Metrik utama dan target Recall kelas DO ≥ 0,70 dengan F1 ≥ 0,50
+Pengukuran keberhasilan bagi pengguna Dosen PA menerima daftar mahasiswa prioritas melalui 
+antarmuka web
+Risiko etika awal Label bercampur faktor administrasi; potensi stigma
+Anggota dan peran Nama, NIM, peran
+Kriteria selesai: topik disetujui dosen pada CP1; dataset sudah dapat diakses (bukan "akan dicari").
+Tahap 2 – Desain perencanaan proyek (2–3 Desember)
+1. Gambar arsitektur sistem dengan empat lapisan dari Modul 6: Model, API, Data (log), dan Aplikasi.
+2. Susun kamus data: nama kolom, tipe, satuan, contoh nilai, keterangan, dan apakah termasuk data 
+pribadi.
+3. Susun rencana eksperimen: baseline, model yang dibandingkan, skema validasi, metrik, dan strategi 
+perbaikan yang akan dicoba.
+4. Identifikasi minimal tiga risiko proyek beserta mitigasinya (mis. data kurang, model gagal konvergen, 
+demo gagal).
+5. Buat repository GitHub ai-kelompok-<nomor> dengan struktur folder Modul 10, .gitignore, dan 
+README awal. Tambahkan dosen sebagai collaborator.
+Rencana eksperimen (contoh) Isi
+E1 Baseline DummyClassifier (most_frequent)
+E2 Model pembanding Logistic Regression (class_weight=balanced), Random Forest, 
+MLP
+E3 Skema validasi Split 80/20 stratified + 5-fold stratified CV pada data latih
+
+PAGE 6
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+Rencana eksperimen (contoh) Isi
+E4 Perbaikan GridSearchCV (scoring=f1), pemilihan threshold dari 
+cross_val_predict
+E5 Analisis Profil FN/FP, audit per kelompok (bila ada atribut sensitif)
+Kriteria selesai (L2): dokumen desain 2–3 halaman diunggah; repository dapat diakses dosen.
+Tahap 3 – Penyusunan jadwal (3 Desember)
+Buat papan Kanban (GitHub Projects atau Trello) dengan kolom To Do – In Progress – Review – Done. 
+Pecah pekerjaan menjadi tugas kecil (maks. 1 hari kerja per kartu) dengan penanggung jawab dan 
+tenggat. Mulai isi logbook harian:
+Tanggal Anggota Pekerjaan yang 
+diselesaikan
+Kendala Rencana 
+berikutnya
+Bukti 
+(commit/tauta
+n)
+4 Des Nama Membersihkan data 
+dan membuat 
+data/README.md
+Ada 12 baris 
+kosong
+Eksplorasi 
+distribusi kelas
+commit a1b2c3
+Kriteria selesai (L3): tautan papan Kanban dan logbook diunggah; setiap anggota memiliki kartu tugas.
+Tahap 4a – Pelaksanaan Sprint 1 (4–6 Desember)
+☐ Data dibersihkan dan didokumentasikan; distribusi kelas dihitung (Modul 1, 7).
+☐ Data pribadi sudah dipseudonimkan atau dipastikan tidak ada (Modul 9).
+☐ Baseline dan minimal dua model dilatih; tabel 5-fold CV tersimpan sebagai reports/hasil_cv.csv 
+(gunakan kode awal pada bagian 8).
+☐ Confusion matrix model terbaik pada data uji tersedia dan ditafsirkan (Modul 7).
+☐ Jalur B: knowledge base intent dan kalimat uji berlabel selesai; jalur C: data citra diubah menjadi 
+fitur; jalur D: matriks TF-IDF item selesai.
+Checkpoint 2 (Senin, 7 Desember, tatap muka): presentasi progres 5 menit — masalah, data, tabel hasil 
+awal, kendala, dan rencana Sprint 2. L4: laporan progres 1 halaman + tautan commit.
+Tahap 4b – Pelaksanaan Sprint 2 (7–10 Desember)
+☐ Diagnosis underfitting/overfitting (F1 latih vs validasi) dan minimal dua strategi perbaikan; tabel 
+sebelum–sesudah (Modul 8).
+☐ Threshold atau parameter dipilih dari cross-validation data latih, bukan dari data uji (Modul 8).
+☐ Analisis kesalahan: profil contoh FN/FP atau intent/kelas yang paling sering salah (Modul 8).
+☐ Model disimpan dengan joblib; Flask API, antarmuka, dan log SQLite berjalan; input tidak valid 
+ditangani (Modul 6). Jalur B: hybrid rule/TF-IDF + fallback (Modul 5).
+☐ Audit per kelompok bila ada atribut sensitif; pemeriksaan k-anonymity; draft model card (Modul 9).
+Checkpoint 3 (Kamis, 10 Desember): demo internal aplikasi di depan dosen/kelompok lain dan tukar 
+masukan. L5: laporan progres 1 halaman + daftar perbaikan dari masukan.
+Tahap 5 – Menguji hasil (11–12 Desember)
+☐ Uji end-to-end minimal 5 skenario (normal, positif/berisiko, batas, input tidak valid, layanan model 
+mati) dan dokumentasikan hasilnya.
+
+PAGE 7
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+☐ Gambar dan tabel laporan dihasilkan oleh skrip; angka laporan = angka slide = angka di reports/ 
+(Modul 10).
+☐ Laporan teknis lengkap: Abstrak, Bab 1–6, Daftar Pustaka (APA, ≥ 8 rujukan), Lampiran (tautan 
+repository, model card, kontribusi anggota, pernyataan penggunaan AI generatif).
+☐ Slide 8–12 halaman + slide cadangan; video demo 1–2 menit.
+☐ README memungkinkan orang lain menjalankan proyek dari awal; requirements.txt berisi versi 
+library; rilis diberi tag v1.0.
+L6: seluruh luaran akhir diunggah paling lambat Sabtu, 12 Desember 2026 pukul 23.59 WIB. Perubahan 
+kode setelah tag v1.0 tidak dinilai.
+Tahap 6 – Evaluasi pengalaman (13–14 Desember)
+1. Presentasi 10 menit + tanya jawab 5 menit mengikuti alur Modul 10; seluruh anggota berbicara; 
+demo dijalankan langsung (video sebagai cadangan).
+2. Refleksi individu (maks. 1 halaman): kontribusi pribadi, hal yang dipelajari, kesulitan, dan apa yang 
+akan dilakukan berbeda.
+3. Penilaian sejawat (peer assessment) secara rahasia melalui LMS menggunakan formulir pada bagian 
+10.3.
+4. Revisi laporan final berdasarkan masukan presentasi bila diminta dosen.
+L7: refleksi individu dan peer assessment, paling lambat Senin, 14 Desember 2026 pukul 23.59 WIB.
+8. Kode Awal (Starter) untuk Jalur A
+Kode berikut menjalankan baseline dan tiga model dengan 5-fold stratified CV, menyimpan tabel 
+hasil_cv.csv, lalu menguji model terbaik satu kali pada data uji. Ubah tiga baris KONFIGURASI sesuai 
+proyek. Jalur B, C, dan D memakai kode Modul 5, Modul 4, dan pola TF-IDF Modul 5 sebagai titik awal.
+# template_eksperimen.py — kerangka eksperimen proyek (data tabular, klasifikasi biner)
+# Ubah tiga baris KONFIGURASI, lalu jalankan: python template_eksperimen.py
+import pandas as pd
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_validate
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import classification_report, confusion_matrix
+ 
+# ---- KONFIGURASI (sesuaikan dengan proyek) ----
+DATA = 'dataset_mahasiswa.csv'
+FITUR = ['ipk', 'kehadiran', 'sks_tidak_lulus', 'jam_belajar', 'jam_kerja']
+TARGET = 'drop_out'                  # kelas positif = 1
+SEED = 42
+ 
+df = pd.read_csv(DATA)
+X, y = df[FITUR], df[TARGET]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=SEED)
+ 
+models = {
+    'Baseline': DummyClassifier(strategy='most_frequent'),
+
+PAGE 8
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+    'LogReg': make_pipeline(StandardScaler(),
+                            LogisticRegression(class_weight='balanced')),
+    'RandomForest': RandomForestClassifier(n_estimators=200, min_samples_leaf=5,
+                                           class_weight='balanced',
+                                           random_state=SEED),
+    'MLP': make_pipeline(StandardScaler(),
+                         MLPClassifier(hidden_layer_sizes=(8,), max_iter=2000,
+                                       random_state=SEED)),
+}
+ 
+# 1) Perbandingan model dengan 5-fold CV pada data latih (Modul 7–8)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
+baris = []
+for nama, m in models.items():
+    h = cross_validate(m, X_train, y_train, cv=cv,
+                       scoring=['precision', 'recall', 'f1', 'roc_auc'])
+    baris.append({'model': nama, **{s: round(h[f'test_{s}'].mean(), 3)
+                  for s in ['precision', 'recall', 'f1', 'roc_auc']}})
+tabel = pd.DataFrame(baris)
+tabel.to_csv('hasil_cv.csv', index=False)
+print(tabel.to_string(index=False))
+ 
+# 2) Model terbaik (F1 CV tertinggi) diuji SEKALI pada data uji
+terbaik = tabel.sort_values('f1', ascending=False).iloc[0]['model']
+model = models[terbaik].fit(X_train, y_train)
+pred = model.predict(X_test)
+print(f'\nModel terpilih: {terbaik}')
+print('Confusion matrix [[TN FP] [FN TP]]:\n', confusion_matrix(y_test, pred))
+print(classification_report(y_test, pred, digits=3, zero_division=0))
+Dengan dataset_mahasiswa.csv dari Modul 8, Logistic Regression terpilih sebagai model terbaik (F1 CV 
+0,504) dengan recall 0,744 dan F1 0,547 pada data uji. Hasil ini adalah titik awal; kelompok wajib 
+melanjutkan ke tahap perbaikan.
+9. Ketentuan Luaran dan Pengumpulan
+Luaran Format Nama file / lokasi Batas waktu
+L1 Project Charter PDF AI_Kel<NN>_L1_Charter.pdf Sel, 1 Des
+L2 Dokumen desain PDF + repository AI_Kel<NN>_L2_Desain.pdf Kam, 3 Des
+L3 Kanban + logbook Tautan Diisi di LMS Kam, 3 Des
+L4 Progres 1 PDF AI_Kel<NN>_L4_Progres1.pdf Min, 6 Des
+L5 Progres 2 PDF AI_Kel<NN>_L5_Progres2.pdf Kam, 10 Des
+L6 Laporan teknis PDF AI_Kel<NN>_Laporan.pdf Sab, 12 Des
+L6 Slide + video demo PDF/PPTX + MP4 AI_Kel<NN>_Slide / _Demo Sab, 12 Des
+L6 Repository GitHub, tag v1.0 ai-kelompok-<NN> Sab, 12 Des
+L7 Refleksi + peer 
+assessment
+PDF + formulir 
+LMS
+AI_Kel<NN>_<NIM>_Refleksi.p
+df
+Sen, 14 Des
+
+PAGE 9
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+10. Penilaian
+10.1 Nilai proyek kelompok – Rubrik Holistik OBE-STEAM (RPS)
+Aspek Bobot Bukti yang dinilai Tahap
+Pengetahuan (konsep & 
+penerapan teori)
+15% Bab 2–3 laporan, ketepatan pemilihan metode 
+dan metrik, jawaban tanya jawab
+1, 2, 6
+Keterampilan (teknis & 
+pemecahan masalah)
+20% Kode, evaluasi tanpa kebocoran data, perbaikan 
+model, analisis kesalahan
+4, 5
+Kolaborasi (kerja sama & 
+kontribusi)
+15% Kanban, logbook, riwayat commit setiap 
+anggota, ketepatan milestone L1–L5
+3, 4
+Kreativitas (ide & orisinalitas 
+solusi)
+15% Relevansi masalah, desain solusi, nilai tambah 
+bagi pengguna
+1, 2
+Presentasi (penyampaian & 
+komunikasi)
+15% Presentasi 14 Desember dan kualitas tulisan 
+laporan
+5, 6
+Produk (kualitas hasil akhir) 20% Aplikasi berjalan, demo, kelengkapan luaran, 
+reprodusibilitas repository, model card
+5
+Total 100%
+Setiap aspek dinilai dengan skala 4 (Sangat Baik), 3 (Baik), 2 (Cukup), dan 1 (Kurang) sesuai deskripsi 
+pada lampiran RPS, lalu dikonversi ke skala 100. Presentasi dan kerja sama juga diamati dengan Rubrik 
+Analitik Project Based Learning dan Rubrik Keterampilan Presentasi pada lampiran RPS. Milestone yang 
+terlambat atau tidak lengkap mengurangi nilai aspek Kolaborasi.
+10.2 Nilai individu
+Nilai Proyek individu = Nilai proyek kelompok × faktor kontribusi (maksimal 100). Faktor kontribusi 
+(0,80–1,10) ditetapkan dosen berdasarkan peer assessment, logbook, riwayat commit, dan pengamatan 
+saat checkpoint. Anggota yang tidak berkontribusi sama sekali dapat dinilai terpisah sesuai kontrak 
+kuliah.
+10.3 Formulir penilaian sejawat (diisi untuk setiap anggota, termasuk diri sendiri)
+Kriteria (skala 1–5) Agt 1 Agt 2 Agt 3 Agt 4 Agt 5
+Kehadiran dan komunikasi dalam 
+kelompok
+Kontribusi teknis (kode, data, model, 
+aplikasi)
+Ketepatan waktu menyelesaikan tugas
+Kerja sama dan sikap menghargai 
+pendapat
+Komentar singkat
+Komposisi di atas adalah usulan operasional untuk menilai komponen Proyek (PjBL) 50% pada rumus 
+RPS: NA = (50 × RP + 20 × TGS + 10 × UTS + 10 × UAS + 10 × KUIS) / 100. Dosen pengampu dapat 
+menyesuaikan sesuai kontrak kuliah.
+
+PAGE 10
+UNIVERSITAS NEGERI PADANG  |  FAKULTAS TEKNIK  |  S1 INFORMATIKA
+11. Ketentuan Akademik dan Etika
+• Orisinalitas: kode, teks, atau gambar dari sumber lain wajib dicantumkan sumbernya. Laporan 
+diperiksa kemiripannya; plagiarisme ditindak sesuai peraturan akademik UNP.
+• AI generatif: boleh dipakai sebagai alat bantu (mis. menjelaskan error, memperbaiki bahasa). Bagian 
+yang dibantu, alat yang dipakai, dan cara verifikasinya wajib dinyatakan pada lampiran laporan. 
+Setiap anggota harus mampu menjelaskan seluruh kode saat tanya jawab.
+• Data: dilarang mengunggah data pribadi asli, API key, atau salt ke repository. Gunakan .env dan 
+.gitignore (Modul 5, 9, 10).
+• Keterlambatan: luaran yang terlambat dikurangi nilainya sesuai kontrak kuliah. Kendala serius (sakit, 
+bencana) segera dilaporkan ke dosen sebelum batas waktu.
+12. Kesalahan Umum yang Harus Dihindari
+Kesalahan Akibat Cara menghindari
+Hanya melaporkan 
+accuracy
+Model terlihat baik padahal 
+kelas minoritas tidak 
+terdeteksi
+Laporkan precision, recall, F1 per kelas 
+dan bandingkan dengan baseline
+Scaler di-fit sebelum split Kebocoran data, skor terlalu 
+optimistis
+Gunakan Pipeline
+Memilih model/threshold 
+dengan data uji
+Hasil uji tidak mewakili data 
+baru
+Pilih dengan CV pada data latih; data uji 
+dipakai sekali
+Angka berbeda di laporan 
+dan slide
+Kredibilitas turun Ambil semua angka dari file hasil skrip
+API key atau data asli ter-
+commit
+Pelanggaran keamanan dan 
+privasi
+Periksa .gitignore sebelum push
+Demo baru diuji saat 
+presentasi
+Demo gagal Uji di laptop presentasi dan siapkan 
+video cadangan
+Semua pekerjaan 
+dikerjakan satu orang
+Nilai individu anggota lain 
+turun
+Bagi kartu Kanban dan isi logbook 
+setiap hari
+13. Daftar Periksa Akhir (sebelum mengumpulkan L6)
+☐ Rumusan masalah pada Bab 1 dijawab satu per satu pada Bab 6.
+☐ Ada baseline, minimal dua model, 5-fold CV, confusion matrix, dan tabel sebelum–sesudah 
+perbaikan.
+☐ Metrik utama dipilih berdasarkan biaya kesalahan dan dijelaskan.
+☐ Aplikasi berjalan; log tersimpan; input tidak valid ditangani; video demo tersedia.
+☐ Bab etika dan privasi lengkap; model card terlampir; tidak ada data pribadi asli di repository.
+☐ README, requirements.txt, dan tag v1.0 tersedia; dosen dapat menjalankan proyek dari README.
+☐ Setiap anggota memiliki commit, kartu Kanban, dan entri logbook.
+☐ Pernyataan penggunaan AI generatif dan tabel kontribusi anggota terlampir.
+Acuan: RPS Artificial Intelligence Prodi S1 Informatika FT UNP (Agustus 2026), Modul Praktikum 1–10, 
+dan Panduan Proyek Kelompok 1–5.

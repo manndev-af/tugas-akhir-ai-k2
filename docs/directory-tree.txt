@@ -1,0 +1,158 @@
+tugas-akhir/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   └── task.md
+│   ├── workflows/
+│   │   └── ci.yml
+│   └── pull_request_template.md
+├── ai/
+│   ├── llm/
+│   │   ├── __init__.py
+│   │   ├── client.py
+│   │   ├── prompts.py
+│   │   └── safety.py
+│   ├── ml/
+│   │   ├── artifacts/
+│   │   │   └── .gitkeep
+│   │   ├── __init__.py
+│   │   ├── evaluate.py
+│   │   ├── improve.py
+│   │   ├── models.py
+│   │   ├── predict.py
+│   │   └── train.py
+│   ├── rag/
+│   │   ├── storage/
+│   │   │   └── .gitkeep
+│   │   ├── __init__.py
+│   │   ├── ingest.py
+│   │   ├── pipeline.py
+│   │   └── retriever.py
+│   └── __init__.py
+├── app/
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── auth.py
+│   │   ├── chatbot.py
+│   │   ├── counselor.py
+│   │   ├── pages.py
+│   │   └── screening.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── chatbot.py
+│   │   ├── counselor.py
+│   │   └── screening.py
+│   ├── static/
+│   │   ├── assets/
+│   │   │   └── .gitkeep
+│   │   ├── css/
+│   │   │   ├── chatbot.css
+│   │   │   ├── global.css
+│   │   │   ├── home.css
+│   │   │   ├── login.css
+│   │   │   ├── prioritas.css
+│   │   │   ├── result.css
+│   │   │   └── screening.css
+│   │   └── js/
+│   │       └── screening.js
+│   ├── templates/
+│   │   ├── components/
+│   │   │   ├── footer.html
+│   │   │   ├── navbar.html
+│   │   │   ├── sidebar.html
+│   │   │   └── ui.html
+│   │   ├── base.html
+│   │   ├── chatbot.html
+│   │   ├── error.html
+│   │   ├── index.html
+│   │   ├── login.html
+│   │   ├── prioritas.html
+│   │   ├── result.html
+│   │   └── screening.html
+│   ├── __init__.py
+│   ├── config.py
+│   └── database.py
+├── data/
+│   ├── datasets/
+│   │   ├── processed/
+│   │   │   └── .gitkeep
+│   │   └── raw/
+│   │       └── .gitkeep
+│   ├── knowledge_base/
+│   │   ├── campus_services/
+│   │   │   └── .gitkeep
+│   │   ├── faq/
+│   │   │   └── .gitkeep
+│   │   ├── mental_wellbeing/
+│   │   │   └── .gitkeep
+│   │   ├── student_support/
+│   │   │   └── .gitkeep
+│   │   └── README.md
+│   ├── README.md
+│   ├── __init__.py
+│   ├── analyze.py
+│   ├── generate.py
+│   └── preprocess.py
+├── docs/
+│   ├── guides/
+│   │   ├── app-engineer.md
+│   │   ├── assistant.md
+│   │   ├── data-engineer.md
+│   │   ├── development.md
+│   │   ├── model-engineer.md
+│   │   ├── project-manager.md
+│   │   └── qa-ethics.md
+│   ├── references/
+│   │   ├── README.md
+│   │   ├── general-instructions.txt
+│   │   ├── group-guide.txt
+│   │   ├── migration-manifest.json
+│   │   ├── module-6-integration.txt
+│   │   ├── notebook-notes.md
+│   │   └── simplification-manifest.json
+│   ├── API.md
+│   ├── ARCHITECTURE.md
+│   ├── ETHICS.md
+│   ├── LOGBOOK.md
+│   ├── PROJECT.md
+│   ├── TASKS.md
+│   └── directory-tree.txt
+├── instance/
+│   └── .gitkeep
+├── reports/
+│   ├── data/
+│   │   └── .gitkeep
+│   ├── ethics/
+│   │   └── .gitkeep
+│   ├── model/
+│   │   ├── experiments/
+│   │   │   └── .gitkeep
+│   │   ├── figures/
+│   │   │   └── .gitkeep
+│   │   └── model_card.md
+│   └── testing/
+│       ├── screenshots/
+│       │   └── .gitkeep
+│       ├── .gitkeep
+│       ├── layout-refactor.md
+│       ├── starter-checks.md
+│       └── test-report-template.md
+├── shared/
+│   ├── __init__.py
+│   ├── features.py
+│   └── schemas.py
+├── tests/
+│   ├── conftest.py
+│   ├── test_api.py
+│   ├── test_chatbot.py
+│   ├── test_data.py
+│   ├── test_fairness.py
+│   ├── test_model.py
+│   └── test_privacy.py
+├── .env.example
+├── .gitignore
+├── AGENTS.md
+├── README.md
+├── pyproject.toml
+├── requirements-dev.txt
+├── requirements.txt
+└── run.py

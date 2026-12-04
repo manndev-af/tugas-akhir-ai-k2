@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+{% endblock %}
+{% block content %}
+<article class="card"><p class="eyebrow">Hasil pribadi Â· {{ result.model_version }}</p>
+  <h1>Indikasi risiko {{ result.category }}</h1>
+  <p>{{ result.referral_message }}</p>
+  <p>{{ result.disclaimer }} Model berbasis data sintetis belum tervalidasi klinis.</p>
+  <dl>{% for label, probability in result.probabilities.items() %}
+    <dt>{{ label|capitalize }}</dt><dd>{{ '%.1f'|format(probability * 100) }}%</dd>
+  {% endfor %}</dl>
+  <p>Kontak konseling: {{ contact or 'Belum dikonfigurasi. Tanyakan layanan yang tersedia kepada pihak kampus.' }}</p>
+  <p>Tawaran konseling boleh ditolak tanpa konsekuensi akademik. Hasil perlu tinjauan konselor.</p>
+  <a class="button" href="{{ url_for('screening.form') }}">Mulai lagi</a>
+</article>
+{% endblock %}

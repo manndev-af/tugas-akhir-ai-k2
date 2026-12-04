@@ -1,0 +1,13 @@
+<header class="shell nav">
+  <a href="{{ url_for('public.index') }}" class="brand">Mindly<span>Better Mind, Better Life.</span></a>
+  <nav aria-label="Navigasi utama">
+    <a href="{{ url_for('screening.form') }}">Screening</a>
+    <a href="{{ url_for('chatbot.page') }}">Assistant</a>
+    {% if session.get('role') == 'counselor' %}
+      <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="secondary" type="submit">Keluar</button>
+      </form>
+    {% else %}<a href="{{ url_for('auth.login') }}">Login konselor</a>{% endif %}
+  </nav>
+</header>

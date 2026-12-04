@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import alert, input %}
+{% block title %}Screening Â· Mindly{% endblock %}
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/screening.css') }}">
+{% endblock %}
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/screening.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<h1>Kenali keseharianmu</h1>
+<p>Demo pendidikan. Gunakan profil sintetis sampai tata kelola data nyata disetujui.</p>
+{% if error %}{{ alert(error) }}{% endif %}
+<form action="{{ url_for('screening.submit') }}" method="post" class="card" id="screening-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="consent"><input type="checkbox" name="consent" value="true" required>
+    Saya memahami hasil bukan diagnosis dan menyetujui pemrosesan delapan jawaban untuk screening,
+    pencatatan minimal, serta antrean tinjauan konselor. Saya boleh menolak konseling tanpa
+    konsekuensi akademik.</label>
+  <p id="step-label" aria-live="polite">Tiga bagian kuesioner</p>
+  <progress id="progress" max="3" value="1" aria-label="Progres kuesioner"></progress>
+  {% set labels = {
+    'semester': 'Semester berjalan', 'beban_sks': 'Beban SKS', 'ipk': 'IPK terakhir',
+    'jam_tidur': 'Tidur (jam/hari)', 'jam_kerja': 'Kerja paruh waktu (jam/minggu)',
+    'jam_layar': 'Waktu layar (jam/hari)', 'olahraga_per_minggu': 'Olahraga (hari/minggu)',
+    'dukungan_sosial': 'Dukungan sosial (1 sangat rendah, 5 sangat tinggi)'} %}
+  {% for title, names in [
+    ('Informasi akademik', ['semester', 'beban_sks', 'ipk']),
+    ('Gaya hidup', ['jam_tidur', 'jam_kerja', 'jam_layar', 'olahraga_per_minggu']),
+    ('Dukungan sosial dan tinjauan', ['dukungan_sosial'])] %}
+  <fieldset data-step><legend>{{ loop.index }}. {{ title }}</legend>
+    {% for name in names %}
+      {{ input(name, labels[name], features[name][0].__name__, features[name][1], features[name][2]) }}
+    {% endfor %}
+    {% if loop.last %}<p>Tinjau jawaban sebelum mengirim. Gunakan tombol Kembali untuk memperbaiki.</p>
+    <dl id="review"></dl>{% endif %}
+  </fieldset>
+  {% endfor %}
+  <div class="actions">
+    <button type="button" id="previous" class="secondary" hidden>Kembali</button>
+    <button type="button" id="next" hidden>Lanjut</button>
+    <button type="submit" id="submit">Kirim screening</button>
+  </div>
+</form>
+{% endblock %}

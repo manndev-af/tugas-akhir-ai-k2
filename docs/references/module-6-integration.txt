@@ -1,0 +1,297 @@
+PAGE 1
+Modul Praktikum: Integrasi Teknik AI dalam Sistem Informasi 
+Mata Kuliah Artificial Intelligence ·  
+Dr. Yeka Hendriyani, S.Kom., M.Kom 
+Identitas Modul & Capaian Pembelajaran 
+  
+Mata Kuliah Artificial Intelligence 
+Topik Integrasi Teknik AI dalam Sistem Informasi (Studi Kasus: Deploy 
+Model ANN sebagai API) 
+Pertemuan 1x pertemuan (2 x 50 menit teori, 2 x 170 menit praktikum) 
+Bahasa/Framework Python 3.x, Flask, scikit-learn, SQLite3 
+Prasyarat Sudah menyelesaikan modul Implementasi Jaringan Syaraf Tiruan 
+(Perceptron & MLP) 
+Capaian Pembelajaran Mata Kuliah (CPMK) terkait: mahasiswa mampu mengintegrasikan teknik 
+kecerdasan buatan ke dalam sistem informasi fungsional, mulai dari penyiapan model hingga 
+penyediaannya sebagai layanan (service) yang dapat diakses oleh aplikasi lain. 
+Sub-CPMK — setelah menyelesaikan praktikum ini mahasiswa mampu: 
+1. Menjelaskan konsep dan alasan pemisahan (decoupling) model AI dari aplikasi utama dalam 
+sebuah sistem informasi. 
+2. Melatih dan menyimpan (serialize) model machine learning agar dapat digunakan kembali tanpa 
+pelatihan ulang. 
+3. Membangun REST API sederhana menggunakan Flask untuk menyajikan model AI sebagai 
+layanan prediksi. 
+4. Mengintegrasikan basis data untuk mencatat (logging) riwayat permintaan dan hasil prediksi. 
+5. Menguji sistem informasi berbasis AI secara end-to-end, dari antarmuka pengguna hingga basis 
+data. 
+Tujuan Praktikum 
+1. Mahasiswa memahami konsep integrasi teknik AI ke dalam sistem informasi sebagai layanan 
+(service) yang terpisah dari aplikasi utama. 
+2. Mahasiswa mampu melatih model Artificial Neural Network sederhana dan menyimpannya 
+dalam bentuk file model yang dapat dimuat kembali. 
+3. Mahasiswa mampu membangun REST API menggunakan Flask untuk menyajikan model sebagai 
+endpoint prediksi. 
+4. Mahasiswa mampu mengintegrasikan basis data (SQLite) untuk mencatat riwayat permintaan 
+dan hasil prediksi sistem. 
+
+PAGE 2
+5. Mahasiswa mampu membangun antarmuka pengguna sederhana yang berkomunikasi dengan 
+API model, dan mengujinya secara end-to-end. 
+Dasar Teori (1): Konsep Integrasi Teknik AI dalam Sistem Informasi 
+Sistem informasi konvensional mengolah data berdasarkan aturan bisnis yang telah ditetapkan secara 
+eksplisit. Ketika sebuah teknik AI (misalnya model Artificial Neural Network) diintegrasikan ke dalamnya, 
+sistem memperoleh kemampuan baru: membuat prediksi atau keputusan berdasarkan pola yang 
+dipelajari dari data, bukan sekadar aturan yang ditulis manual. 
+Tiga prinsip penting dalam mengintegrasikan AI ke sistem informasi: 
+• Decoupling (pemisahan model dari aplikasi) — model AI dilatih dan disimpan secara terpisah 
+dari aplikasi yang menggunakannya, sehingga model dapat diperbarui (dilatih ulang) tanpa 
+mengubah kode aplikasi, dan sebaliknya. 
+• Model sebagai layanan (Model as a Service) — model disajikan melalui antarmuka terstandar 
+(umumnya REST API) agar dapat diakses oleh berbagai jenis aplikasi klien: web, mobile, maupun 
+sistem lain, tanpa aplikasi klien perlu mengetahui detail implementasi model. 
+• Dua fase siklus hidup model — fase training (pelatihan, dilakukan sekali atau berkala, biasanya 
+offline dan membutuhkan komputasi besar) dipisahkan dari fase serving (penyajian, dilakukan 
+berulang kali setiap ada permintaan, harus cepat dan ringan). 
+Dengan prinsip ini, sebuah sistem informasi akademik misalnya dapat memperoleh fitur prediksi (seperti 
+risiko mahasiswa drop out) tanpa harus menulis ulang logikanya setiap kali model diperbarui dengan 
+data baru. 
+Dasar Teori (2): Arsitektur Deployment Model AI sebagai Layanan (API) 
+Agar model dapat diakses oleh sistem informasi, diperlukan arsitektur berlapis yang memisahkan 
+tanggung jawab masing-masing komponen. 
+Lapisan Tanggung Jawab 
+Model Layer Model AI terlatih yang disimpan dalam bentuk file (serialized), dimuat 
+sekali saat server dijalankan 
+API Layer Endpoint REST (misal Flask) yang menerima permintaan, memanggil 
+model, dan mengembalikan hasil dalam format JSON 
+Data Layer Basis data (misal SQLite) yang menyimpan riwayat permintaan dan 
+hasil prediksi untuk keperluan audit/analisis 
+Application Layer Antarmuka pengguna (web/mobile) yang mengirim data ke API dan 
+menampilkan hasilnya kepada pengguna 
+Alur permintaan pada arsitektur ini: 
+Pengguna (Antarmuka) → Permintaan HTTP (JSON) → API Layer (Flask) 
+  → Model Layer (prediksi) → Data Layer (simpan log) → Respons HTTP (JSON) → Pengguna 
+
+PAGE 3
+Serialisasi model — proses menyimpan objek model yang telah dilatih (bobot, parameter) ke dalam file, 
+umumnya menggunakan joblib atau pickle di ekosistem Python — adalah yang menjembatani fase 
+training dan fase serving: model dilatih sekali, disimpan sebagai file .pkl/.joblib, lalu dimuat oleh API 
+setiap kali server dijalankan tanpa perlu melatih ulang. 
+Alat dan Bahan 
+• Python 3.8 atau lebih baru. 
+• Code editor / IDE: VS Code, PyCharm, atau Jupyter Notebook. 
+• Library: scikit-learn (melatih model), joblib (serialisasi model), flask (REST API), requests 
+(pengujian API), sqlite3 (bawaan Python, basis data log). 
+• Instalasi library eksternal: pip install scikit-learn joblib flask requests. 
+• Browser atau aplikasi pengujian API (misal Postman) untuk mencoba antarmuka dan endpoint. 
+Langkah Praktikum 
+Studi kasus praktikum ini adalah Sistem Informasi Akademik — Prediksi Risiko Mahasiswa Drop Out, 
+yang memprediksi tingkat risiko seorang mahasiswa berdasarkan IPK, persentase kehadiran, dan jumlah 
+SKS yang tidak lulus. Susun proyek dalam struktur folder: train_model.py, app.py, 
+templates/index.html, dan file model/basis data yang dihasilkan otomatis. 
+Percobaan 1: Melatih & Menyimpan Model 
+# train_model.py 
+import numpy as np 
+from sklearn.neural_network import MLPClassifier 
+from sklearn.model_selection import train_test_split 
+import joblib 
+ 
+# Fitur: [ipk, persentase_kehadiran, sks_tidak_lulus] 
+X = np.array([ 
+    [3.5, 95, 0], [3.2, 90, 1], [2.8, 80, 2], [2.1, 60, 5], 
+    [1.8, 50, 7], [3.8, 98, 0], [2.5, 70, 3], [1.5, 40, 8], 
+    [3.0, 85, 1], [2.0, 55, 6], [3.6, 93, 0], [2.3, 65, 4], 
+]) 
+# Label: 0 = risiko rendah, 1 = risiko drop out 
+y = np.array([0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1]) 
+ 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, 
+random_state=42) 
+ 
+model = MLPClassifier(hidden_layer_sizes=(6,), activation="relu", max_iter=2000, 
+random_state=42) 
+model.fit(X_train, y_train) 
+ 
+print(f"Akurasi pada data uji: {model.score(X_test, y_test):.2f}") 
+ 
+joblib.dump(model, "model_risiko_dropout.joblib") 
+print("Model disimpan sebagai model_risiko_dropout.joblib") 
+Jalankan python train_model.py satu kali untuk menghasilkan file model. Fase training ini terpisah 
+dari fase serving pada percobaan berikutnya. 
+
+PAGE 4
+Percobaan 2: Membangun REST API dengan Flask 
+# app.py (bagian 1: setup dan endpoint prediksi) 
+from flask import Flask, request, jsonify, render_template 
+import joblib 
+import numpy as np 
+ 
+app = Flask(__name__) 
+model = joblib.load("model_risiko_dropout.joblib") 
+ 
+@app.route("/") 
+def home(): 
+    return render_template("index.html") 
+ 
+@app.route("/predict", methods=["POST"]) 
+def predict(): 
+    data = request.get_json() 
+    try: 
+        fitur = np.array([[data["ipk"], data["kehadiran"], data["sks_tidak_lulus"]]]) 
+    except KeyError as e: 
+        return jsonify({"error": f"Field hilang: {e}"}), 400 
+ 
+    prediksi = int(model.predict(fitur)[0]) 
+    probabilitas = float(model.predict_proba(fitur)[0][prediksi]) 
+    label = "Risiko Drop Out" if prediksi == 1 else "Risiko Rendah" 
+ 
+    log_prediction(data, prediksi, probabilitas) 
+ 
+    return jsonify({"prediksi": prediksi, "label": label, "probabilitas": 
+round(probabilitas, 3)}) 
+Percobaan 3: Menyimpan Log Prediksi ke Database 
+# app.py (bagian 2: integrasi SQLite, letakkan sebelum definisi route) 
+import sqlite3 
+from datetime import datetime 
+ 
+DB_NAME = "log_prediksi.db" 
+ 
+def init_db(): 
+    conn = sqlite3.connect(DB_NAME) 
+    conn.execute(""" 
+        CREATE TABLE IF NOT EXISTS log ( 
+            id INTEGER PRIMARY KEY AUTOINCREMENT, 
+            waktu TEXT, ipk REAL, kehadiran REAL, sks_tidak_lulus INTEGER, 
+            prediksi INTEGER, probabilitas REAL 
+        ) 
+    """) 
+    conn.commit() 
+    conn.close() 
+ 
+def log_prediction(data, prediksi, probabilitas): 
+    conn = sqlite3.connect(DB_NAME) 
+    conn.execute( 
+        "INSERT INTO log (waktu, ipk, kehadiran, sks_tidak_lulus, prediksi, 
+
+PAGE 5
+probabilitas) VALUES (?, ?, ?, ?, ?, ?)", 
+        (datetime.now().isoformat(), data["ipk"], data["kehadiran"], 
+data["sks_tidak_lulus"], prediksi, probabilitas), 
+    ) 
+    conn.commit() 
+    conn.close() 
+ 
+init_db() 
+ 
+if __name__ == "__main__": 
+    app.run(debug=True, port=5000) 
+Gabungkan ketiga potongan app.py di atas menjadi satu file utuh: import dan fungsi SQLite di bagian 
+atas, lalu setup Flask dan route, diakhiri blok if __name__. 
+Percobaan 4: Antarmuka Sederhana 
+<!-- templates/index.html --> 
+<!DOCTYPE html> 
+<html> 
+<head><title>Prediksi Risiko Drop Out</title></head> 
+<body> 
+  <h2>Prediksi Risiko Mahasiswa Drop Out</h2> 
+  <label>IPK: <input type="number" id="ipk" step="0.01"></label><br> 
+  <label>Kehadiran (%): <input type="number" id="kehadiran"></label><br> 
+  <label>SKS Tidak Lulus: <input type="number" id="sks"></label><br> 
+  <button onclick="prediksi()">Prediksi</button> 
+  <p id="hasil"></p> 
+ 
+  <script> 
+    async function prediksi() { 
+      const payload = { 
+        ipk: parseFloat(document.getElementById("ipk").value), 
+        kehadiran: parseFloat(document.getElementById("kehadiran").value), 
+        sks_tidak_lulus: parseInt(document.getElementById("sks").value), 
+      }; 
+      const res = await fetch("/predict", { 
+        method: "POST", 
+        headers: { "Content-Type": "application/json" }, 
+        body: JSON.stringify(payload), 
+      }); 
+      const data = await res.json(); 
+      document.getElementById("hasil").innerText = 
+        `Hasil: ${data.label} (probabilitas ${data.probabilitas})`; 
+    } 
+  </script> 
+</body> 
+</html> 
+Jalankan python app.py, lalu buka http://localhost:5000 di browser untuk mencoba antarmuka. 
+Percobaan 5: Pengujian End-to-End 
+# test_api.py 
+import requests 
+ 
+test_cases = [ 
+
+PAGE 6
+    {"ipk": 3.7, "kehadiran": 96, "sks_tidak_lulus": 0}, 
+    {"ipk": 1.9, "kehadiran": 45, "sks_tidak_lulus": 7}, 
+    {"ipk": 2.6, "kehadiran": 75, "sks_tidak_lulus": 2}, 
+] 
+ 
+for kasus in test_cases: 
+    response = requests.post("http://localhost:5000/predict", json=kasus) 
+    print(kasus, "->", response.json()) 
+Jalankan python test_api.py pada terminal terpisah selagi app.py berjalan. Lalu periksa isi tabel log 
+dengan membuka log_prediksi.db menggunakan DB Browser for SQLite, atau jalankan kueri SELECT 
+* FROM log; melalui sqlite3 log_prediksi.db pada command line — pastikan setiap permintaan 
+tercatat. 
+Studi Kasus & Latihan Mandiri 
+Kerjakan salah satu studi kasus berikut secara mandiri, mengikuti arsitektur yang sama seperti Sistem 
+Prediksi Risiko Drop Out (latih model → serialisasi → REST API → basis data log → antarmuka → 
+pengujian end-to-end). 
+1. Sistem Informasi Perpustakaan: memprediksi kemungkinan keterlambatan pengembalian buku 
+berdasarkan riwayat peminjaman (jumlah buku dipinjam, lama rata-rata peminjaman 
+sebelumnya, jenis anggota). 
+2. Sistem Informasi Kesehatan Kampus: mengklasifikasikan tingkat risiko stres mahasiswa dari 
+hasil kuesioner sederhana (jam tidur, beban SKS, jam kerja paruh waktu). 
+3. Sistem Informasi Penerimaan Mahasiswa Baru: memprediksi kemungkinan lolos seleksi 
+berdasarkan nilai rapor, skor tes, dan nilai wawancara. 
+Untuk studi kasus yang dipilih, jawab pertanyaan berikut sebagai bagian dari latihan: 
+• Fitur apa saja yang digunakan sebagai input model, dan mengapa fitur tersebut relevan dengan 
+studi kasus? 
+• Bagaimana skema tabel log pada basis data dirancang agar dapat mendukung analisis lanjutan 
+(misal statistik bulanan)? 
+• Apa risiko yang muncul jika API model tidak tersedia (down) saat sistem informasi utama 
+membutuhkan prediksi, dan bagaimana mengatasinya? 
+Tugas Praktikum & Format Laporan 
+Setiap mahasiswa/kelompok mengumpulkan laporan praktikum dalam format PDF berisi: 
+1. Deskripsi studi kasus yang dipilih dari bagian Studi Kasus & Latihan Mandiri, beserta fitur input 
+dan label output model. 
+2. Source code lengkap: skrip pelatihan model, REST API (Flask), integrasi basis data, dan 
+antarmuka pengguna. 
+3. Screenshot hasil pengujian antarmuka (minimal 3 skenario input berbeda) dan isi tabel log pada 
+basis data. 
+4. Diagram arsitektur sistem (lapisan Model, API, Data, Application) sesuai yang dipelajari pada 
+Dasar Teori (2), digambar ulang untuk studi kasus yang dipilih. 
+
+PAGE 7
+5. Analisis dan kesimpulan: manfaat integrasi AI terhadap sistem informasi pada studi kasus 
+tersebut, serta keterbatasan dan saran pengembangan (misal autentikasi API, caching, atau 
+model yang lebih kompleks). 
+Batas pengumpulan: sesuai jadwal yang ditentukan dosen pengampu pada kontrak perkuliahan. Laporan 
+dikumpulkan melalui platform pembelajaran (LMS) mata kuliah. 
+Rubrik Penilaian 
+Komponen Penilaian Bobot Kriteria 
+Pelatihan & serialisasi model 20% Model dilatih dengan benar, disimpan dan dapat 
+dimuat kembali tanpa pelatihan ulang 
+Implementasi REST API 30% Endpoint menerima dan mengembalikan data sesuai 
+format, menangani error input 
+Integrasi basis data (logging) 20% Setiap permintaan tercatat lengkap dan benar pada 
+tabel log 
+Antarmuka & pengujian end-to-end 15% Antarmuka berfungsi, hasil pengujian skenario 
+terdokumentasi 
+Kelengkapan & kerapian laporan 15% Struktur laporan jelas, source code terdokumentasi, 
+tepat waktu 
+Total 100%  
+Referensi 
+1. Russell, S., & Norvig, P. (2021). Artificial Intelligence: A Modern Approach (4th ed.). Pearson. 
+2. Grinberg, M. (2018). Flask Web Development: Developing Web Applications with Python (2nd 
+ed.). O'Reilly Media. 
+3. Pressman, R. S., & Maxim, B. R. (2019). Software Engineering: A Practitioner's Approach (9th 
+ed.). McGraw-Hill. 
+4. Dokumentasi resmi scikit-learn — sklearn.neural_network.MLPClassifier dan joblib: 
+scikit-learn.org. 
+5. Dokumentasi resmi Flask dan Python sqlite3: flask.palletsprojects.com, docs.python.org. 
